@@ -3,22 +3,10 @@
 ## A. Armar el disparador en Google (≈ 30-40 min)
 1. **Hoja de cálculo:** crea «Liga Caso 30» en Google Sheets con 3 pestañas y estos encabezados en la fila 1:
    - `Equipos`: A **Equipo** · B **Correo delegado** · C **Inscrito**
+   - `Jugadores`: A **Equipo** · B **Dorsal** · C **Nombre** · D **Posición**
    - `Partidos`: A **Fecha captura** · B **Jornada** · C **Local** · D **Visitante** · E **Goles local** · F **Goles visitante** · G **Estado**
    - `Errores`: A **Fecha** · B **Origen** · C **Motivo** · D **Datos**
-2. **Equipos de prueba (inventados):** pega en `Equipos` desde A2 (ordenados alfabéticamente, como pide la jornada 1):
-
-   | Equipo | Correo delegado | Inscrito |
-   |---|---|---|
-   | Atlético Barrio | delegado1@ejemplo.com | SI |
-   | Bravos FC | delegado2@ejemplo.com | SI |
-   | Cometas | delegado3@ejemplo.com | SI |
-   | Deportivo Sur | delegado4@ejemplo.com | SI |
-   | Estrellas del Valle | delegado5@ejemplo.com | SI |
-   | Halcones | delegado6@ejemplo.com | SI |
-   | Jaguares | delegado7@ejemplo.com | SI |
-   | Leones del Norte | delegado8@ejemplo.com | SI |
-   | Rayos | delegado9@ejemplo.com | SI |
-   | Titanes | delegado10@ejemplo.com | SI |
+2. **Datos de prueba:** en `datos_prueba/` están `Equipos.csv`, `Jugadores.csv` (220 jugadores con dorsal y posición), `Contactos.csv` (líder, patrocinador y dueño por equipo, con variantes de tu correo) y `Reglas.csv`. Impórtalos a las pestañas del mismo nombre (*Archivo ▸ Importar ▸ Subir ▸ Reemplazar hoja actual*). **No subas esa carpeta al repositorio**: tiene un correo real (ya está en `.gitignore`).
 3. **Formulario:** en esa hoja, *Herramientas ▸ Crear un formulario nuevo* (o Google Forms y vincular a la hoja). Nómbralo «Resultado de partido». Los títulos de las preguntas deben ser **exactamente**:
    - `Jornada` (respuesta corta)
    - `Equipo local` (respuesta corta o desplegable)
@@ -64,11 +52,10 @@
 - `Orquestador.gs` — lee las hojas, llama al motor, escribe las tablas y deja los avisos en la hoja `Avisos`.
 - En Apps Script se crean **3 archivos** (`Code.gs`, `Motor.gs`, `Orquestador.gs`); comparten las mismas funciones.
 
-## Hojas que hay que crear (fila 1 = encabezados)
+## Hojas que hay que crear (fila 1 = encabezados; `Jugadores` ya viene en el paso A.1)
 | Hoja | Columnas |
 |---|---|
 | `Reglas` | Clave · Valor — `PTS_V` 3, `PTS_E` 1, `PTS_D` 0, `AMARILLAS_SUSP` 5, `PARTIDOS_SUSP_ROJA` 1, `PARTIDOS_SUSP_ACUM` 1, `INSCRIPCION` 200, `ARBITRAJE` 50 |
-| `Jugadores` | Equipo · Dorsal · Nombre |
 | `Incidencias` | Fecha captura · Jornada · Equipo · Dorsal · Tipo |
 | `Pagos` | Fecha · Equipo · Monto |
 | `Contactos` | Equipo · Rol (Líder/Patrocinador/Dueño) · Nombre · Correo |

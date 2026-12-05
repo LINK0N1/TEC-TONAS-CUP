@@ -2,6 +2,12 @@
 
 Documento de trabajo del equipo. Lo que dice «CONFIRMAR» se aclara con el docente en la Revisión 1.
 
+## Equipos y jugadores (ya registrados)
+Buhos, Ardillas, Cruz Atiuh, Tulos, Cerdas Silvanas, San chirris, Sigmas FC, Boneteria 67, Agarron club y Real Dayo. Cada uno con 22 jugadores (nombre inventado, dorsal 1-22 y posición: 3 porteros, 7 defensas, 7 mediocampistas y 5 delanteros). Los datos están en `datos_prueba/` (no se sube al repositorio).
+
+## Quién captura los resultados
+El **árbitro** de cada partido, con los formularios de Google (resultado e incidencias). El sistema valida y procesa cada domingo.
+
 ## Reglas dadas por el cliente
 | Tema | Regla |
 |---|---|
@@ -12,7 +18,7 @@ Documento de trabajo del equipo. Lo que dice «CONFIRMAR» se aclara con el doce
 | Roja directa | Expulsión del partido + 1 partido de suspensión aparte. |
 | Doble amarilla en un partido | Expulsión. El conteo del partido se reinicia, pero las amarillas se suman al historial. |
 | 5 amarillas acumuladas | Suspensión del partido siguiente. El contador vuelve a 0 y el historial se conserva (queda anotado cuántas suspensiones se aplicaron). Cada 5 amarillas = 1 suspensión. |
-| Horarios | Lunes, miércoles y viernes; turnos 3-5 pm, 6-8 pm y 9-11 pm. Una sola cancha. |
+| Horarios | Una sola cancha. Cada equipo juega **un partido por semana**: 5 partidos repartidos en 5 turnos: lunes 6-8 pm y 9-11 pm, miércoles 6-8 pm, viernes 6-8 pm y 9-11 pm. Los turnos rotan cada jornada para que no sean siempre los mismos equipos los de las 9 pm. Se editan en `SLOTS_SEMANA` (`Motor.gs`). |
 | Jornada | Partido único. Con 10 equipos son 5 partidos por jornada (caben en 9 turnos semanales). |
 | Cobros | Inscripción $200 por equipo. Arbitraje $50 por equipo por cada partido que juega. |
 | Entrega | Resultados capturados cada domingo → tabla de posiciones, tabla de goleo, sanciones y rol de la siguiente jornada enviados a los equipos. |
