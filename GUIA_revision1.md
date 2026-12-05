@@ -55,3 +55,39 @@
 
 ## E. Qué decir si preguntan lo que aún no está
 «El cálculo de la tabla, las sanciones, el rol y los correos son los siguientes pasos del mismo script; hoy mostramos el disparador y la validación, como pide la Revisión 1.»
+
+---
+# Anexo (sábado 5 dic): motor de cálculo, avisos y hojas nuevas
+
+## Archivos nuevos de `flujo/`
+- `Motor.gs` — funciones puras: tabla, goleo, sanciones, rol, saldos, validación de incidencias, mensaje por equipo.
+- `Orquestador.gs` — lee las hojas, llama al motor, escribe las tablas y deja los avisos en la hoja `Avisos`.
+- En Apps Script se crean **3 archivos** (`Code.gs`, `Motor.gs`, `Orquestador.gs`); comparten las mismas funciones.
+
+## Hojas que hay que crear (fila 1 = encabezados)
+| Hoja | Columnas |
+|---|---|
+| `Reglas` | Clave · Valor — `PTS_V` 3, `PTS_E` 1, `PTS_D` 0, `AMARILLAS_SUSP` 5, `PARTIDOS_SUSP_ROJA` 1, `PARTIDOS_SUSP_ACUM` 1, `INSCRIPCION` 200, `ARBITRAJE` 50 |
+| `Jugadores` | Equipo · Dorsal · Nombre |
+| `Incidencias` | Fecha captura · Jornada · Equipo · Dorsal · Tipo |
+| `Pagos` | Fecha · Equipo · Monto |
+| `Contactos` | Equipo · Rol (Líder/Patrocinador/Dueño) · Nombre · Correo |
+| `Avisos` | Jornada · Equipo · Rol · Correo · Mensaje · Enviado (se crea sola) |
+
+`Posiciones`, `Goleo`, `Sanciones`, `Rol` y `Saldos` las crea y reescribe el script.
+
+## Segundo formulario: «Incidencia de partido»
+Preguntas con estos títulos exactos: `Jornada`, `Equipo`, `Dorsal`, `Tipo` (opciones: **Gol**, **Amarilla**, **Roja**). Activador: función `alEnviarIncidencia`, «Al enviar el formulario» (de ese formulario).
+
+## Disparador del domingo
+Ejecuta una vez `crearDisparadorDomingo` desde el editor: deja `procesarJornada` programada cada domingo a las 8 pm.
+
+## Correos a los equipos
+`procesarJornada` envía el resumen (tabla, goleo, suspendidos, rol de la siguiente jornada y saldo) por correo a cada contacto de la hoja `Contactos` (Equipo · Rol · Nombre · **Correo**). La hoja `Avisos` guarda lo enviado, así no se duplica y se reintenta lo que falló. Los correos de prueba deben ser inventados (por ejemplo, `lider1@ejemplo.com`) o los suyos. Límite de Gmail con cuenta gratuita: 100 destinatarios al día.
+
+## Pruebas locales (las tres sin Google)
+```
+node pruebas/validacion.test.js     # 10 casos: captura de resultados
+node pruebas/motor.test.js          # 29 casos: tabla, desempates, sanciones, rol, saldos, mensaje
+node pruebas/orquestador.test.js    # flujo completo con hojas simuladas
+```

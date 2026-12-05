@@ -29,4 +29,4 @@ El caso dice que los resultados se capturan cada domingo; la liga juega lunes, m
 6. **Quién recibe los avisos:** un correo de delegado por equipo (inventado), más el organizador de la liga.
 
 ## Fuera del alcance (se quitó a propósito)
-Interfaz web, buscador de equipos, escudos, historial de trofeos, asistencias y perfil de jugadores. No los pide el caso y las reglas dicen «nada en el repositorio que no sepan explicar». Se pueden anotar como «trabajo futuro» en el README.
+Bot de Telegram, n8n, registro de equipos y jugadores por formulario, validación de INE y CURP (con tutor para menores), interfaz web o en Python, buscador de equipos, escudos, historial de trofeos, asistencias y perfil de jugadores. El caso original pide solo: resultados capturados cada domingo → tabla de posiciones y de goleo, sanciones y rol de la siguiente jornada enviado a los equipos. No los pide el caso y las reglas dicen «nada en el repositorio que no sepan explicar». Se pueden anotar como «trabajo futuro» en el README.
