@@ -1,191 +1,180 @@
 # Misión 4 · Los planos
 
 ## Diagrama de casos de uso
-Actores: personas (Árbitro, Organizador, Contacto del equipo) y sistemas externos (Google Forms, Gmail, Reloj de Apps Script).
+Actores: **Administrador** (encargado de registrar resultados), **Aficionado / jugador**, **Delegado de equipo** (recibe correos), **Organizador** (recibe el informe), y sistemas externos: **Reloj de n8n** (domingo 21:00), **Google Sheets** y **Gmail**.
 
 ```mermaid
 flowchart LR
-  ARB([Árbitro])
+  ADM([Administrador])
+  AFI([Aficionado o jugador])
+  DEL([Delegado de equipo])
   ORG([Organizador])
-  CON([Líder, patrocinador o dueño])
-  FRM([Google Forms])
-  RELOJ([Reloj de Apps Script])
+  RELOJ([Reloj de n8n])
   MAIL([Gmail])
 
-  subgraph SIS[Sistema de la liga: Apps Script + Google Sheets]
-    UC1((UC1 Capturar resultado))
-    UC2((UC2 Capturar incidencia))
-    UC3((UC3 Validar captura))
-    UC4((UC4 Reportar capturas con error))
-    UC5((UC5 Calcular tabla y goleo))
-    UC6((UC6 Aplicar sanciones))
-    UC7((UC7 Generar rol de la jornada))
-    UC8((UC8 Calcular saldos))
-    UC9((UC9 Enviar resumen a los equipos))
-    UC10((UC10 Procesar la jornada cada domingo))
-    UC11((UC11 Mantener equipos, jugadores y pagos))
+  subgraph SIS[LIGA 360: apps + n8n + Google Sheets]
+    UC1((UC1 Iniciar sesion))
+    UC2((UC2 Elegir partido y capturar goles y tarjetas))
+    UC3((UC3 Validar y guardar resultado))
+    UC4((UC4 Consultar estado de un partido))
+    UC5((UC5 Recalcular posiciones, goleo y sanciones))
+    UC6((UC6 Cerrar jornada))
+    UC7((UC7 Preparar y enviar rol por correo))
+    UC8((UC8 Consultar partidos, tabla, goleo y sanciones))
+    UC9((UC9 Recuperacion semanal del domingo))
   end
 
-  ARB --> UC1
-  ARB --> UC2
-  FRM -.entrega la captura.-> UC3
-  UC1 -.incluye.-> UC3
+  ADM --> UC1
+  ADM --> UC2
   UC2 -.incluye.-> UC3
-  UC3 -.si hay error.-> UC4
-  UC4 --> ORG
-  RELOJ --> UC10
-  UC10 -.incluye.-> UC5
-  UC10 -.incluye.-> UC6
-  UC10 -.incluye.-> UC7
-  UC10 -.incluye.-> UC8
-  UC10 -.incluye.-> UC9
-  UC9 --> MAIL
-  MAIL --> CON
-  ORG --> UC11
+  UC2 -.puede usar.-> UC4
+  UC3 -.incluye.-> UC5
+  UC5 -.si completa la jornada.-> UC6
+  UC6 -.incluye.-> UC7
+  RELOJ --> UC9
+  UC9 -.incluye.-> UC5
+  UC9 -.incluye.-> UC7
+  UC7 --> MAIL
+  MAIL --> DEL
+  MAIL --> ORG
+  AFI --> UC8
 ```
 
 | Caso de uso | Qué hace el sistema por el actor |
 |---|---|
-| UC1 Capturar resultado | El árbitro envía jornada, equipos y goles; el sistema lo registra en *Partidos*. |
-| UC2 Capturar incidencia | El árbitro envía gol, amarilla o roja por dorsal; se registra en *Incidencias*. |
-| UC3 Validar captura | Revisa equipos, goles, jornada, duplicados, dorsal y marcador antes de guardar. |
-| UC4 Reportar capturas con error | Guarda el error con su motivo en *Errores* y avisa por correo al organizador. |
-| UC5 Calcular tabla y goleo | Puntos (3/1/0), DG, desempate por tarjetas y goles por jugador. |
-| UC6 Aplicar sanciones | 5 amarillas = 1 partido; roja = 1 partido; doble amarilla = expulsión. |
-| UC7 Generar rol de la jornada | Empareja y asigna día y turno, 5 partidos sin empalmes. |
-| UC8 Calcular saldos | Inscripción $200 + $50 por partido jugado, menos lo pagado. |
-| UC9 Enviar resumen a los equipos | Correo a cada contacto con tabla, goleo, suspendidos, rol y saldo. |
-| UC10 Procesar la jornada cada domingo | El reloj dispara el proceso completo sin intervención. |
-| UC11 Mantener equipos, jugadores y pagos | El organizador carga y actualiza esas hojas. |
+| UC1 Iniciar sesión | La app envía la clave a WF-01 (`validar_acceso`); si es válida, entra. La clave se guarda solo en memoria. |
+| UC2 Capturar goles y tarjetas | El administrador elige un partido pendiente, busca jugadores por nombre o dorsal y pulsa +/− por goles, 1ª/2ª amarilla y roja. El marcador se calcula solo. |
+| UC3 Validar y guardar resultado | WF-01 revisa las reglas RN-12 a RN-14 y guarda marcador e incidencias en PARTIDOS. |
+| UC4 Consultar estado de un partido | Antes de reintentar tras un fallo, la app pregunta si el partido ya está `FINALIZADO`. |
+| UC5 Recalcular | Se recalculan posiciones, goleadores, tarjetas y sanciones desde los partidos finalizados (no se suma sobre valores anteriores). |
+| UC6 Cerrar jornada | Si ya están los 5 partidos, WF-01 activa WF-03 sin esperar al domingo. |
+| UC7 Preparar y enviar rol | WF-04 arma un correo por delegado (resultado, tabla, próximo rival, horario, sanciones) y uno para el organizador, y los envía por Gmail. |
+| UC8 Consultar | La app móvil pide los datos a WF-02 (público, solo lectura) y guarda la última respuesta por si falla la red. |
+| UC9 Recuperación semanal | Cada domingo 21:00 WF-03 recalcula y WF-04 envía lo pendiente. |
 
-## Diagrama de clases
-Las clases corresponden a los datos del sistema (hojas) y a los módulos de código (`Code.gs`, `Motor.gs`, `Orquestador.gs`).
+## Diagrama de clases (datos y componentes)
+Las clases de datos corresponden a las 12 pestañas del Excel. Los componentes son las apps y los workflows.
 
 ```mermaid
 classDiagram
   class Equipo {
+    +String id_equipo
     +String nombre
-    +String inscrito
+    +String abreviatura
+    +String color
+    +String correo
   }
   class Jugador {
-    +String equipo
-    +int dorsal
+    +String id_jugador
+    +String id_equipo
     +String nombre
+    +int dorsal
     +String posicion
+    +bool activo
+  }
+  class Jornada {
+    +String id_jornada
+    +int numero
+    +String fecha_cierre
+    +String estado
+    +int partidos_total
+    +int partidos_registrados
   }
   class Partido {
-    +int jornada
+    +String id_partido
+    +String id_jornada
     +String local
     +String visitante
-    +int golesLocal
-    +int golesVisitante
+    +String fecha
+    +String hora_inicio
+    +String estado
+    +int goles_local
+    +int goles_visitante
+    +String incidencias_json
   }
-  class Incidencia {
-    +int jornada
-    +String equipo
-    +int dorsal
-    +String tipo
+  class Posicion {
+    +int posicion
+    +PJ PG PE PP
+    +GF GC DG
+    +TA TR PTS
   }
-  class Regla {
-    +String clave
-    +double valor
+  class Goleador {
+    +String id_jugador
+    +int goles
+    +int amarillas_total
+    +int rojas_total
+    +int amarillas_ciclo
   }
-  class Pago {
-    +String equipo
-    +double monto
-  }
-  class Contacto {
-    +String equipo
-    +String rol
-    +String correo
-  }
-  class Aviso {
-    +int jornada
-    +String equipo
-    +String correo
-    +String mensaje
-    +Date enviado
-  }
-  class ErrorCaptura {
-    +Date fecha
-    +String origen
+  class Sancion {
+    +String id_sancion
     +String motivo
-  }
-  class FilaPosicion {
-    +int pos
-    +String equipo
-    +int pj
-    +int pts
-    +int dg
-    +int tarjetas
-  }
-  class EstadoJugador {
-    +int amarillas
-    +int rojas
-    +int contadorActual
-    +int suspensionesGanadas
-    +int pendientes
-  }
-  class PartidoRol {
-    +int jornada
-    +String local
-    +String visitante
-    +String dia
-    +String turno
-  }
-  class Saldo {
-    +String equipo
-    +double debe
-    +double pagado
+    +String partido_suspension
     +String estado
   }
-  class Validador {
-    +validarResultado(captura, equipos, partidos) String
-    +validarIncidencia(captura, jugadores, partidos, incidencias) String
+  class Notificacion {
+    +String id_notificacion
+    +String destinatario
+    +String estado
+    +String mensaje_id
   }
-  class MotorLiga {
-    +calcularTabla() FilaPosicion[]
-    +calcularGoleo() Goleo[]
-    +calcularSanciones() EstadoJugador[]
-    +generarRol() PartidoRol[]
-    +calcularSaldos() Saldo[]
-    +mensajeEquipo() String
+  class Horario {
+    +String id_turno
+    +String dia
+    +String hora_inicio
   }
-  class Orquestador {
-    +alEnviarFormulario(evento)
-    +procesarJornada()
-    +crearDisparadorDomingo()
+  class Configuracion {
+    +String clave
+    +String valor
   }
+  class AppRegistro {
+    +iniciarSesion()
+    +capturarIncidencias()
+    +guardar()
+    +consultarEstado()
+  }
+  class AppConsulta {
+    +verResumen()
+    +verPartidos()
+    +verTabla()
+    +verGoleo()
+    +verSanciones()
+  }
+  class WF01Admin { +registrarPartido() +validarAcceso() +consultarEstado() }
+  class WF02Consulta { +responderRecurso() }
+  class WF03Motor { +recalcularTorneo() }
+  class WF04Notificaciones { +prepararCorreos() +enviarGmail() }
 
   Equipo "1" --> "22" Jugador : tiene
-  Equipo "1" --> "*" Contacto : tiene
+  Jornada "1" --> "5" Partido : contiene
   Partido "*" --> "2" Equipo : enfrenta
-  Incidencia "*" --> "1" Jugador : se registra a
-  Orquestador ..> Validador : usa
-  Orquestador ..> MotorLiga : usa
-  Orquestador ..> Aviso : genera
-  Orquestador ..> ErrorCaptura : registra
-  MotorLiga ..> Regla : lee
-  MotorLiga ..> FilaPosicion : produce
-  MotorLiga ..> EstadoJugador : produce
-  MotorLiga ..> PartidoRol : produce
-  MotorLiga ..> Saldo : produce
-  Saldo ..> Pago : suma
+  Jugador "1" --> "*" Sancion : recibe
+  Jornada "1" --> "*" Notificacion : genera
+  AppRegistro ..> WF01Admin : POST
+  AppRegistro ..> WF02Consulta : GET
+  AppConsulta ..> WF02Consulta : GET
+  WF01Admin ..> WF03Motor : al cerrar jornada
+  WF03Motor ..> WF04Notificaciones : despues de recalcular
+  WF01Admin ..> Partido : escribe
+  WF03Motor ..> Posicion : recalcula
+  WF03Motor ..> Sancion : recalcula
+  WF04Notificaciones ..> Notificacion : reserva y registra
+  WF04Notificaciones ..> Configuracion : lee modo_correo
+  Horario "5" --> "*" Partido : turno
 ```
 
-## Tabla de trazabilidad
-Ningún requisito queda sin caso de uso y ninguna clase queda sin requisito.
-
-| Requisito | Caso de uso | Clase | Paso del flujo (ver `6-flujo.md`) |
+## Trazabilidad
+| Requisito | Caso de uso | Componente | Dónde se prueba |
 |---|---|---|---|
-| RF1 Registrar resultados | UC1 Capturar resultado | Partido, Orquestador | 2. Recibir el envío y guardarlo |
-| RF2 Validar y reportar errores | UC3 Validar, UC4 Reportar error | Validador, ErrorCaptura, Incidencia, Jugador | 3. Validar la captura · 4. Reportar error |
-| RF3 Tabla de posiciones | UC5 Calcular tabla y goleo | MotorLiga, FilaPosicion, Equipo, Regla | 7. Calcular tabla |
-| RF4 Tabla de goleo | UC5 Calcular tabla y goleo, UC2 Capturar incidencia | MotorLiga, Incidencia, Jugador | 7. Calcular goleo |
-| RF5 Sanciones (restricción del caso) | UC6 Aplicar sanciones | MotorLiga, EstadoJugador, Regla | 8. Aplicar sanciones |
-| RF6 Rol de la siguiente jornada | UC7 Generar rol | MotorLiga, PartidoRol | 9. Generar rol |
-| RF7 Saldos | UC8 Calcular saldos, UC11 Mantener datos | MotorLiga, Saldo, Pago, Regla | 10. Calcular saldos |
-| RF8 Enviar resumen por correo | UC9 Enviar resumen | Orquestador, Aviso, Contacto | 12. Enviar correos |
-| RNF1 Corre solo en la nube | UC10 Procesar cada domingo | Orquestador | 5. Disparar el domingo |
-| RNF2 No duplica nada | UC9, UC1 | Aviso, Partido, Orquestador | 3 y 12 (control de duplicados) |
-| RNF3 Termina dentro del límite | UC10 Procesar cada domingo | Orquestador, MotorLiga | 6 a 13 |
+| RF-01 | UC1 | AppRegistro, WF-01 (`validar_acceso`, Header Auth) | `7-calidad.md` P-01 |
+| RF-02, RF-11 | UC8 | AppConsulta, AppRegistro, WF-02 | P-02, P-17 |
+| RF-03 | UC2 | AppRegistro (`model.py` en Android) | `apps/app-registro-android/test_model.py` |
+| RF-04 | UC3 | WF-01 (nodo *Validar y calcular*, *Guardar lote*) | P-03, P-04 |
+| RF-05 | UC3, UC4 | WF-01 | P-05 a P-12 |
+| RF-06, RF-07 | UC5 | WF-01 y WF-03 (*Recalcular torneo*) | P-04, P-13 |
+| RF-08 | UC5 | WF-01 y WF-03 | P-14 |
+| RF-09 | UC6 | WF-01 (*Jornada completa* → *Ejecutar WF-03*) | P-15 |
+| RF-10 | UC7, UC9 | WF-03 → WF-04 → Gmail | P-16 |
+| RF-12, RF-13 | UC2, UC8 | Apps (borrador y copia local) | P-18, P-19 |
+| RNF-02 | UC1, UC8 | WF-01 (Header Auth), WF-02 | P-01, P-17 |
+| RNF-03 | UC3 | WF-01 | P-08 |
+| RNF-09 | UC9 | n8n Cloud (*Domingo 21h*) | P-20 |

@@ -1,42 +1,53 @@
 # Misión 5 · Las herramientas
 
 ## Comparación de 3 opciones
-Las calificaciones (1-5) son una **propuesta para discutir**: cada integrante debe poder defenderlas. Ajusten «La sabemos usar» a la realidad del equipo.
+Las calificaciones (1 a 5) son una **propuesta para defender**, no una verdad: cada integrante debe poder explicar sus notas.
 
-| Criterio | Peso | A · Google Apps Script | B · Python + GitHub Actions | C · Make |
+| Criterio | Peso | A · n8n Cloud + Google Sheets + apps Python | B · Google Apps Script + Forms | C · Python + GitHub Actions |
 |---|---|---|---|---|
-| Cumple la restricción del caso (lógica de sanciones y desempates) | 3 | 4 | 5 | 2 |
-| Corre en la nube, sin mi computadora encendida | 3 | 5 | 5 | 5 |
-| Tiene el disparador que necesito (formulario, hora) | 3 | 5 | 3 | 4 |
-| La sabemos usar o aprender en el tiempo del proyecto | 2 | 4 | 3 | 3 |
-| Es gratis o su versión de prueba alcanza | 1 | 5 | 5 | 3 |
-| Se puede exportar y guardar en el repositorio | 1 | 4 | 5 | 3 |
-| *Propio:* lee/escribe la hoja de datos y manda correos a 10 delegados sin credenciales extra | 2 | 4 | 3 | 3 |
-| **Total ponderado** | | **67** | **61** | **51** |
+| Cumple la restricción del caso (desempates, sanciones) | 3 | 4 | 4 | 5 |
+| Corre en la nube sin mi computadora encendida | 3 | 5 | 5 | 5 |
+| Tiene el disparador que necesito (al guardar, por hora) | 3 | 5 | 5 | 3 |
+| Resuelve la entrada de datos por jugador (goles y tarjetas) de forma usable | 3 | 5 | 2 | 2 |
+| La sabemos usar o aprender en el tiempo del proyecto | 2 | 4 | 4 | 3 |
+| Gratis o con periodo de prueba suficiente | 1 | 3 | 5 | 5 |
+| Se puede exportar y guardar en el repositorio | 1 | 5 | 4 | 5 |
+| **Total ponderado** | | **73** | **65** | **61** |
 
-Por qué estas notas (resumen para la defensa):
-- **A:** el formulario y la hoja son de Google; el disparador por envío de formulario y por hora ya existe y los correos salen desde la misma cuenta. Límite: 6 min por ejecución y 100 destinatarios/día (alcanza para 10 correos).
-- **B:** es lo más cómodo para la lógica (ordenar, desempatar), pero leer la hoja desde GitHub exige credenciales de la API de Google, y el servidor se borra al terminar, así que hay que guardar de vuelta con commits.
-- **C:** cada paso gasta crédito y las reglas de sanciones/desempates se vuelven difíciles de expresar en módulos visuales.
+Por qué estas notas (para la defensa):
+- **A (elegida):** n8n da los disparadores (webhook y reloj) y los nodos de código en JavaScript, los workflows se exportan como `.json` y se envían correos con Gmail. Las apps resuelven la captura por jugador, que es el punto difícil. *Costo:* depende de la disponibilidad y vigencia de n8n Cloud.
+- **B:** muy buena integración con Sheets y Gmail, pero capturar goles y tarjetas por jugador en un formulario es lento (22 jugadores por equipo) y propenso a errores.
+- **C:** buena para la lógica, pero un disparador “al guardar” exige servidor o webhook propio, y leer Sheets desde Actions necesita credenciales extra.
 
 ## Ficha del stack
-> La columna de versión **se consulta en la herramienta o la terminal, no se copia de internet**. Los espacios «CONSULTAR» los llenan ustedes.
+> Las versiones se **consultan** en el proyecto (archivos `requirements.txt`, `pyproject.toml`) o en la herramienta; las que dicen «CONSULTAR» las llenan ustedes mirando la herramienta.
 
-| Pieza | Tipo | Versión exacta | Qué hace en mi proyecto | Qué otra opción descarté y por qué |
+| Pieza | Tipo | Versión exacta | Qué hace en el proyecto | Qué descartamos y por qué |
 |---|---|---|---|---|
-| Google Forms | Herramienta sin código | CONSULTAR | Recibe los resultados y las incidencias (goles y tarjetas por dorsal) y dispara el proceso. | Capturar directo en la hoja: sin validaciones, más errores. |
-| Google Sheets | Servicio o API | CONSULTAR | Guarda equipos, jugadores, partidos, incidencias, pagos y las tablas calculadas. | CSV/SQLite: el cliente tendría que instalar algo para consultarla. |
-| Google Apps Script | Servicio o API | CONSULTAR | Ejecuta el flujo: valida, calcula, sanciona, programa y envía. | Python + Actions: ver matriz. |
-| JavaScript (motor V8) | Lenguaje de programación | `runtimeVersion` en `appsscript.json` | Escribe la lógica del cálculo. | Python: requeriría credenciales y un segundo lenguaje. |
-| Gmail (vía MailApp) | Servicio o API | CONSULTAR | Envía el resumen a los delegados y el reporte al organizador. | Telegram: solo para avisos, y los delegados usan correo. |
-| clasp | Herramienta sin código | `clasp --version` | Baja el código de Apps Script al repositorio. `.clasp.json` y `.clasprc.json` van en `.gitignore`. | Copiar el código a mano: se desactualiza. |
+| Python | Lenguaje | 3.13 (`python313.dll` del EXE). Confirmar con `python --version` | Lenguaje de las tres apps. | JavaScript/Kotlin: el equipo ya domina Python. |
+| Flet | Biblioteca de interfaz | `flet==1.1.4` | Apps móviles de consulta y de registro Android. | HTML/web: el profesor pidió no usar HTML. |
+| CustomTkinter | Biblioteca de interfaz | `customtkinter==5.2.2` | App de registro para Windows. | Tkinter simple: aspecto más pobre. |
+| Requests | Biblioteca | `requests>=2.32,<3` | Llamadas HTTP y respuestas JSON a los webhooks. | `urllib`: más código para lo mismo. |
+| PyInstaller | Herramienta de empaquetado | `pyinstaller>=6,<7` (modo `onedir`) | Genera el `.exe` de Windows. | Pedir instalar Python al usuario. |
+| n8n Cloud | Plataforma de automatización | CONSULTAR (menú **Help → About**) | Ejecuta WF-01 a WF-04, webhooks, reloj y correo. | Apps Script y Python + Actions (ver matriz). |
+| JavaScript (nodos *Code* de n8n) | Lenguaje | La que provee n8n Cloud | Reglas deportivas: validar, calcular tabla, goleo, sanciones, correos. | Python en n8n: menos soportado. |
+| Google Sheets API | Servicio o API | `v4` (`values:batchGet` / `batchUpdate`) | Base de datos de 12 pestañas. | SQLite/SQL Server: más infraestructura para el cliente. |
+| Gmail (OAuth2) | Servicio o API | CONSULTAR | Envía los correos a delegados y organizador. | Telegram: los delegados usan correo. |
+| Flutter / JDK / Android SDK | Herramientas de compilación | CONSULTAR (`flet doctor`) | Compilan los APK. | — |
 
 ## Tres decisiones de diseño
 | Decisión | Opciones | Elegimos | Consecuencia |
 |---|---|---|---|
-| Cómo se capturan los resultados | Directo en la hoja, correo, formulario | Formulario con validaciones | Menos capturas con error y no hay que construir una interfaz; el formulario tiene campos fijos, así que cambiar la captura exige editarlo. |
-| Dónde guardar los datos | Google Sheets, CSV, SQLite | Google Sheets | El organizador consulta la tabla sin instalar nada; no sirve si crecieran a miles de partidos. |
-| Cómo reparar desempates y sanciones | Reglas escritas dentro del código, tabla de reglas en la hoja | Tabla de reglas en la hoja (3 pts, 5 amarillas, 1 partido por roja, $200, $50) | Cambiar una regla no requiere tocar código; hay que validar que nadie la borre por accidente. |
+| Cómo se captura el resultado | Hoja directa, formulario, app | **App con botones por jugador** (Windows y Android) | Captura rápida y validada; hay que mantener el código de las apps. La app no escribe en Sheets: todo pasa por n8n. |
+| Dónde viven las reglas y los cálculos | En la app, en la hoja, en n8n | **En n8n (nodos Code)**; las tablas son *proyecciones* recalculadas desde PARTIDOS | Las apps no calculan nada; no se suma sobre valores anteriores, lo que evita duplicar estadísticas. |
+| Cómo se evita enviar dos veces un correo | Enviar siempre, marcar en la hoja | **Hoja NOTIFICACIONES con estados** (`PENDIENTE → EN_PROCESO → ENVIADO` / `REVISAR`) | No hay doble envío secuencial; no se garantiza «exactamente una vez» ante peticiones simultáneas. |
+
+## Sobre la interfaz
+El caso decía que no se usaran interfaces innecesarias ni páginas web. Platicamos con el profesor: **se permite interfaz, pero no HTML**. Nuestro proyecto sí la requiere porque la entrada (goles y tarjetas por jugador) y la salida (tabla, goleo, sanciones) serían difíciles de usar y de apreciar sin ella. Por eso se eligieron aplicaciones móviles y de escritorio.
 
 ## Reglas de construcción (se revisan en la Misión 7)
-Sin HTML ni interfaz propia. Secretos fuera del repositorio (`.clasp.json` y `.clasprc.json` en `.gitignore`). Cada cambio en el flujo se baja con `clasp pull` y se sube con un commit. Una sola función por lógica repetida (por ejemplo, una función `ordenarTabla()` que usan los correos y la hoja).
+- Sin HTML.
+- Sin claves en el repositorio: `X-Admin-Key` y credenciales de Google/Gmail se configuran en n8n o se escriben al abrir la app. `.venv/`, `build/` y `dist/` en `.gitignore`.
+- Cada app trae `requirements.txt` o `pyproject.toml` con versiones fijas.
+- Las apps solo muestran lo que devuelve la API: no recalculan tabla ni sanciones.
+- Cambios en los workflows: se exportan de nuevo a `/flujo` y se suben con un commit.

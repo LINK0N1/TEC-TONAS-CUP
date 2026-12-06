@@ -1,20 +1,56 @@
 # Misión 3 · Requisitos
 
-## Funcionales
-| ID | Requisito | Se cumple si… | Prioridad |
-|---|---|---|---|
-| RF1 | El sistema registra cada resultado capturado en el formulario del domingo (jornada, local, visitante, goles). | Con 5 resultados de prueba capturados, los 5 aparecen en la hoja *Partidos* con su jornada. | Debe |
-| RF2 | El sistema valida cada captura y reporta al organizador las que traen error, sin detener el resto. | Con 8 capturas con error (equipo inexistente, equipo contra sí mismo, goles negativos o con texto, partido repetido, dorsal que no es de ese equipo, jornada inexistente) más 5 correctas: las 8 se rechazan con su motivo en el reporte y las 5 se procesan. | Debe |
-| RF3 | Calcula la tabla de posiciones: victoria 3, empate 1, derrota 0; ordena por puntos, luego DG, luego menos tarjetas. | Con los resultados de prueba, la tabla coincide con la calculada a mano, incluido un caso con puntos y DG iguales que se resuelve por tarjetas. | Debe |
-| RF4 | Calcula la tabla de goleo con los goles por jugador. | Con goles de prueba por dorsal, el goleo ordena de mayor a menor y coincide con el conteo a mano. | Debe |
-| RF5 *(restricción del caso)* | Aplica sanciones: roja = expulsión + 1 partido de suspensión; doble amarilla = expulsión; al acumular 5 amarillas el jugador se suspende 1 partido, su contador vuelve a 0 y su historial se conserva. | Un jugador con 4 amarillas recibe la 5.ª → aparece suspendido en el aviso de la siguiente jornada, su contador queda en 0 y su historial muestra 5 amarillas y 1 suspensión. Con 10 acumuladas muestra 2 suspensiones. Una roja suspende exactamente 1 partido. | Debe |
-| RF6 | Genera el rol de la siguiente jornada: jornada 1 por alfabeto (1.º vs 10.º…), después por la tabla vigente. Cada equipo juega una vez por jornada, en 5 turnos distintos entre lunes, miércoles y viernes. | Con los 10 equipos de la liga genera 5 partidos, cada equipo juega una sola vez, ningún turno se repite, hay partidos los tres días (lunes 2, miércoles 1, viernes 2) y los turnos rotan de una jornada a la siguiente. | Debe |
-| RF7 | Calcula lo que debe cada equipo: $200 de inscripción + $50 por partido jugado, menos lo pagado. | Un equipo con 3 partidos y $250 pagados aparece debiendo $100; uno al corriente, en $0. | Debería |
-| RF8 | Envía por correo a cada equipo su resumen (tabla, goleo, jugadores suspendidos, rol y saldo) y al organizador el reporte de errores. | Con 10 delegados de prueba llegan 10 correos con el contenido correcto y 1 al organizador. | Debe |
+Las reglas adicionales a la consigna del caso (desempates, doble amarilla, calendario precargado, etc.) son **acuerdos del equipo**, no citas del profesor.
 
-## No funcionales
+## Reglas de negocio
+| ID | Regla |
+|---|---|
+| RN-01 | 10 equipos y 22 jugadores por equipo (3 porteros, 7 defensas, 7 mediocampistas, 5 delanteros) en los datos iniciales. |
+| RN-02 | Todos contra todos a una vuelta: 9 jornadas, 45 partidos; cada pareja se enfrenta una sola vez. Calendario precargado (no se empareja según la tabla). |
+| RN-03 | Cada equipo juega un partido por jornada, en 5 turnos semanales rotativos: lunes 18-20 y 21-23, miércoles 18-20, viernes 18-20 y 21-23. |
+| RN-04 | Victoria 3 puntos, empate 1, derrota 0. |
+| RN-05 | DG = GF − GC. Desempate: puntos, DG, menor suma de amarillas y rojas, nombre alfabético. |
+| RN-06 | Goleo individual por goles descendente; desempate por nombre e ID. |
+| RN-07 | Cada 5 amarillas acumuladas = 1 partido de suspensión; se descuentan 5 y se conservan sobrantes e historial. |
+| RN-08 | Doble amarilla en un partido = expulsión; cuentan ambas amarillas; sin suspensión extra salvo por acumulación. |
+| RN-09 | Roja directa = expulsión + 1 partido de suspensión. No se combina con doble amarilla en la captura. |
+| RN-10 | Las sanciones son acumulables y se asignan a siguientes partidos distintos del equipo; si no queda partido, `SIN_PARTIDO`. |
+| RN-11 | La sanción se marca cumplida cuando el partido asignado se finaliza (no comprueba presencia en cancha). |
+| RN-12 | No se aceptan incidencias de jugadores suspendidos, inexistentes, inactivos o ajenos al partido. |
+| RN-13 | Marcador no negativo; los goles por jugador deben sumar el marcador; tarjetas dentro de rango. |
+| RN-14 | Solo se registra la jornada habilitada; un partido finalizado no se sobrescribe; repetir la misma captura no duplica. |
+| RN-15 | La jornada termina cuando se registran todos sus partidos; eso activa el cierre y la notificación. |
+| RN-16 | Cada delegado recibe su resultado, la clasificación, su próximo rival con fecha y horario y sus sanciones; el organizador recibe un informe general. |
+| RN-17 | Al terminar la última jornada se informa el fin del torneo. |
+| RN-18 | Modo de correo: `OFF` no envía, `TEST` redirige todo al correo de prueba, `REAL` envía a los delegados. |
+
+## Requerimientos funcionales
 | ID | Requisito | Se cumple si… | Prioridad |
 |---|---|---|---|
-| RNF1 | El proceso corre solo en la nube, sin computadoras encendidas. | El domingo programado se ejecuta con todas las computadoras del equipo apagadas y el resultado llega. | Debe |
-| RNF2 | Ejecutar el proceso dos veces con los mismos datos no duplica nada. | Dos ejecuciones seguidas dejan la misma tabla, sin partidos repetidos ni correos duplicados. | Debe |
-| RNF3 | Una ejecución completa termina dentro del límite de la plataforma. | Con 10 equipos y 220 jugadores de prueba, tarda menos del límite de la herramienta elegida (Apps Script: 6 min). | Debería |
+| RF-01 | Autenticar al administrador con una clave que valida WF-01. | Con clave correcta la app entra; con clave incorrecta, el servidor responde 401/403 y la app lo informa. | Debe |
+| RF-02 | Consultar jornadas, equipos, partidos y plantillas. | La app lista los partidos de la jornada y los jugadores de cada equipo. | Debe |
+| RF-03 | Capturar goles y tarjetas por jugador y calcular el marcador en la interfaz. | El marcador mostrado es la suma de goles de cada equipo, sin escribirlo a mano. | Debe |
+| RF-04 | Validar el resultado y guardarlo con sus incidencias en Sheets. | Una captura válida aparece en PARTIDOS como `FINALIZADO` con su `incidencias_json`. | Debe |
+| RF-05 | Rechazar datos inválidos o conflictivos y consultar el estado de un partido. | Marcador incoherente, jugador ajeno, suspendido, jornada no habilitada o partido repetido con otro marcador son rechazados con un código de error. | Debe |
+| RF-06 | Calcular PJ, PG, PE, PP, GF, GC, DG, TA, TR y PTS y ordenar la clasificación. | La tabla coincide con la calculada a mano, incluido un caso de desempate. | Debe |
+| RF-07 | Calcular goleadores y acumulación disciplinaria. | GOLEADORES ordena por goles y muestra amarillas del historial y del ciclo. | Debe |
+| RF-08 | Generar sanciones y marcar su cumplimiento. | La 5.ª amarilla de un jugador crea una sanción pendiente y reinicia su ciclo en 0; al finalizar el partido asignado pasa a `CUMPLIDA`. | Debe |
+| RF-09 | Detectar el cierre de la jornada y activar el procesamiento. | Al registrar el último partido de la jornada, WF-01 llama a WF-03 sin intervención. | Debe |
+| RF-10 | Preparar y enviar el rol de la siguiente jornada por Gmail y registrar el estado de cada envío. | Cada contacto recibe su correo y NOTIFICACIONES queda en `ENVIADO` (o `ENVIADO_TEST`); un fallo queda en `REVISAR`. | Debe |
+| RF-11 | Consultar resultados, calendario, posiciones, goleadores y sanciones en la app móvil pública. | La app muestra esas cinco secciones sin pedir clave. | Debe |
+| RF-12 | Conservar una captura pendiente ante un fallo y verificar el estado antes de reintentar. | Sin red, la app no confirma el guardado; al volver, consulta el estado del partido antes de reenviar. | Debería |
+| RF-13 | Mostrar la última consulta disponible si falla la red. | En modo avión, la app muestra la copia guardada con su fecha y un aviso. | Debería |
+
+## Requerimientos no funcionales
+Los criterios son **verificables propuestos**, no mediciones realizadas.
+| ID | Requisito | Se cumple si… |
+|---|---|---|
+| RNF-01 | Usabilidad: registrar un partido sin escribir nombres ni calcular el marcador. | Se registra un partido solo con botones +/− y búsqueda por nombre o dorsal. |
+| RNF-02 | Seguridad: POST sin clave válida se rechaza; GET no expone correos ni secretos. | POST sin `X-Admin-Key` falla; la respuesta pública de WF-02 no trae correos. |
+| RNF-03 | Integridad: repetir un resultado idéntico no incrementa estadísticas; un cambio conflictivo se rechaza. | Ver prueba en `7-calidad.md`. |
+| RNF-04 | Disponibilidad: ante fallo de conexión, mostrar un error comprensible y no simular éxito. | Con red cortada, la app informa el error y no marca el partido como guardado. |
+| RNF-05 | Portabilidad: apps móviles como APK; escritorio como EXE con dependencias empaquetadas. | Instaladores abren en una PC y un teléfono distintos a los de desarrollo. |
+| RNF-06 | Mantenibilidad: separar interfaz y API; documentar contrato JSON, hojas y workflows. | Existe `6-flujo.md` con el contrato de cada webhook y la estructura de datos. |
+| RNF-07 | Rendimiento: lecturas y escrituras por lotes. | Una captura usa una lectura `batchGet` y una escritura `batchUpdate`. |
+| RNF-08 | Concurrencia: un administrador a la vez. | Limitación documentada; no se garantiza consistencia con escrituras simultáneas. |
+| RNF-09 | Corre sola en la nube, sin computadoras encendidas. | Con las computadoras del equipo apagadas, WF-03 se ejecuta el domingo 21:00 y WF-01/WF-02 responden. |

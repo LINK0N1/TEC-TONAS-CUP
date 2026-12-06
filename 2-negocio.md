@@ -1,33 +1,41 @@
 # Misión 2 · El negocio
 
-**Cliente:** Liga de fútbol amateur (ficticia). 10 equipos, una cancha, partidos lunes, miércoles y viernes.
-**Proceso a automatizar:** con los resultados que se capturan cada domingo, calcular tabla de posiciones y de goleo, aplicar sanciones y enviar a los equipos el rol de la siguiente jornada.
+**Cliente:** liga de fútbol amateur (ficticia). 10 equipos, 22 jugadores por equipo (220 en total), una cancha, partidos lunes, miércoles y viernes. Torneo de una vuelta todos contra todos: 9 jornadas, 45 partidos.
+**Proceso a automatizar:** a partir de los goles y tarjetas capturados después de cada partido, actualizar la tabla de posiciones y la de goleo, aplicar las sanciones y comunicar a los delegados el rol de la siguiente jornada.
 
 ## Lienzo de modelo de negocio
 | Bloque | Contenido |
 |---|---|
-| **Segmentos de clientes** | Equipos aficionados (máx. 10, de 22 jugadores cada uno) y sus delegados; jugadores. |
-| **Propuesta de valor** | Una liga ordenada: tabla correcta, sanciones aplicadas sin discusiones y rol de partidos enviado a tiempo, sin que el organizador pase el domingo haciendo cuentas. |
-| **Canales** | Correo electrónico a cada delegado; hoja de cálculo compartida con la tabla; formulario para capturar resultados. |
-| **Relación con clientes** | Avisos automáticos semanales y atención directa del organizador para aclaraciones. |
-| **Fuentes de ingreso** | Inscripción de $200 por equipo (10 equipos = $2,000) y cuota de arbitraje de $50 por equipo por partido (por jornada: 10 equipos × $50 = $500). |
-| **Recursos clave** | La cancha, los árbitros, la lista de equipos y jugadores, el formulario y la hoja de cálculo. |
-| **Actividades clave** | Inscribir equipos y jugadores, capturar resultados y tarjetas, calcular posiciones, aplicar sanciones, programar la jornada, cobrar inscripción y arbitraje. |
-| **Socios clave** | Dueño de la cancha, árbitros. |
-| **Estructura de costos** | Renta de la cancha, pago a árbitros, premios/trofeo. *(Montos: pedir al cliente; no se inventan.)* |
+| **Segmentos de clientes** | Equipos aficionados y sus delegados; jugadores y aficionados que consultan resultados; el organizador de la liga. |
+| **Propuesta de valor** | Una liga ordenada: tabla y goleo siempre correctos, sanciones aplicadas sin discusión y rol de la jornada enviado sin que el organizador haga cuentas ni escriba correos. |
+| **Canales** | App móvil de consulta; app de registro (Windows y Android); correo electrónico a cada delegado. |
+| **Relación con clientes** | Avisos automáticos por correo y consulta directa en la app; el organizador atiende aclaraciones. |
+| **Fuentes de ingreso** | *Fuera del alcance de esta entrega:* no se automatizan cuotas ni pagos. |
+| **Recursos clave** | Catálogo de equipos y jugadores, calendario precargado, la cancha, la base en Google Sheets, los workflows de n8n y las apps. |
+| **Actividades clave** | Capturar goles y tarjetas, validar, calcular posiciones y goleo, aplicar sanciones, cerrar la jornada y notificar el rol. |
+| **Socios clave** | Dueño de la cancha, árbitros, delegados de equipo. |
+| **Estructura de costos** | Renta de la cancha y árbitros *(montos: pedir al cliente; no se inventan)*. Herramientas: n8n Cloud, Google Workspace y Gmail dependen del plan o periodo de prueba vigente. |
+
+## Cómo se hace hoy (a mano) y cómo queda
+| | Antes (a mano) | Después (LIGA 360) |
+|---|---|---|
+| Captura | Papel o mensaje del árbitro, copiado después a una hoja. | El administrador elige el partido en la app y pulsa +/− por gol y tarjeta; el marcador se calcula solo. |
+| Validación | Se revisa con el ojo. | El servidor rechaza marcadores incoherentes, jugadores ajenos o suspendidos y partidos repetidos. |
+| Tabla, goleo y sanciones | Se recalculan a mano. | n8n las recalcula desde los partidos finalizados. |
+| Aviso a los equipos | Un mensaje por equipo, escrito a mano. | Un correo por delegado, preparado y enviado por el workflow. |
+
+> Este AS-IS es **conceptual**: describe el proceso típico, no una observación de campo medida.
 
 ## Ahorro estimado
-Fórmula: **tiempo por operación a mano × operaciones por semana.**
+Fórmula: **tiempo por operación a mano × operaciones por semana − tiempo del proceso automatizado.**
 
-| Operación semanal (a mano) | Min. por operación | Veces por semana | Min. por semana |
+| Operación semanal | Min. a mano (*medir*) | Veces por semana | Min. por semana |
 |---|---|---|---|
-| Revisar 5 resultados y detectar errores de captura | *medir* | 1 | |
-| Actualizar tabla de posiciones (puntos, DG, desempates) | *medir* | 1 | |
-| Actualizar goleo y conteo de tarjetas por jugador | *medir* | 1 | |
-| Aplicar sanciones (5 amarillas, rojas) | *medir* | 1 | |
-| Armar rol de la jornada y asignar horarios sin empalmes | *medir* | 1 | |
-| Enviar la información a 10 equipos | *medir* | 1 | |
-| Calcular lo que debe cada equipo | *medir* | 1 | |
-| **Total por semana** | | | *suma* |
+| Capturar y revisar los 5 partidos | | 1 | |
+| Actualizar tabla de posiciones (puntos, DG, desempates) | | 1 | |
+| Actualizar goleo y conteo de tarjetas | | 1 | |
+| Aplicar sanciones (5 amarillas, rojas) | | 1 | |
+| Avisar el rol y las sanciones a 10 delegados | | 1 | |
+| **Total** | | | |
 
-> Los tiempos de la columna «medir» se llenan con el cronómetro en la Misión 7 (alguien hace el proceso a mano con 5 registros). Aquí no se escribe ningún número inventado: el ahorro final es **total semanal a mano − total semanal automatizado**, multiplicado por las semanas del torneo.
+> Los tiempos se llenan con cronómetro en la Misión 7. **No se escribe ningún porcentaje de ahorro hasta tener la medición**: los beneficios descritos arriba son esperados, no medidos.
