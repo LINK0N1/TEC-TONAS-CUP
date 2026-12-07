@@ -1,5 +1,5 @@
-## Enlace para APKS ##
-*Instrucciones: *
+## Enlace para APKS 
+###Instrucciones: 
 Acceda al link y lo dirigirá a una carpeta en drive, habrá dos archivos APK, uno es para visualizar estadisticas, resultados y orden de la tabla general (liga360.apk) y el otro es exclusivamente para el arbitro (liga360registro.apk), el puede registrar los resultados, tarjetas, junto con los nombres de los jugadores a quienes correspondan los datos.
 Es igual que el archivo anterior pero con la diferencia de que esta es su versión móvil. 
 De igual manera esta es la contraseña para ingresar como Arbitro encargado: 
