@@ -1,8 +1,8 @@
 # LIGA 360 · Automatización de una liga de fútbol amateur
 
 **Materia:** SCC-1007 Automatiza tu Tec · **Proyecto integrador, caso 30 (liga de fútbol amateur)**
-**Equipo:** *(nombre 1: Amaury Alí Tristán Córdova, 24660188)* · *(nombre 2: Brauni Alexander Soto Cordova, control)*
-**Video de 2 minutos:** *(liga aquí)*
+**Equipo:** *Amaury Alí Tristán Córdova, 24660188)* · *Brauni Alexander Soto Cordova*
+
 
 ## Empresa
 Liga de fútbol amateur (ficticia) con 10 equipos de 22 jugadores, una cancha y partidos los lunes, miércoles y viernes. Los datos del proyecto son todos simulados.
