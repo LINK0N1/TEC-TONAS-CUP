@@ -1,7 +1,9 @@
 # LIGA 360 · Automatización de una liga de fútbol amateur
 
 **Materia:** SCC-1007 Automatiza tu Tec · **Proyecto integrador, caso 30 (liga de fútbol amateur)**
-**Equipo:** *Amaury Alí Tristán Córdova* · *Brauni Alexander Soto Cordova*
+**Equipo:**
+*Amaury Alí Tristán Córdova* 
+*Brauni Alexander Soto Cordova*
 
 
 ## Empresa
