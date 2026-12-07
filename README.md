@@ -2,7 +2,7 @@
 
 **Materia:** SCC-1007 Automatiza tu Tec · **Proyecto integrador, caso 30 (liga de fútbol amateur)**
 **Equipo:**
-*Amaury Alí Tristán Córdova* 
+*Amaury Alí Tristán Córdova* •
 *Brauni Alexander Soto Cordova*
 
 
