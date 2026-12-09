@@ -1,41 +1,42 @@
 # Misión 2 · El negocio
 
-**Cliente:** liga de fútbol amateur (ficticia). 10 equipos, 22 jugadores por equipo (220 en total), una cancha, partidos lunes, miércoles y viernes. Torneo de una vuelta todos contra todos: 9 jornadas, 45 partidos.
-**Proceso a automatizar:** a partir de los goles y tarjetas capturados después de cada partido, actualizar la tabla de posiciones y la de goleo, aplicar las sanciones y comunicar a los delegados el rol de la siguiente jornada.
+**Cliente:** liga de fútbol amateur (ficticia): 10 equipos, 220 jugadores, una cancha, torneo de una vuelta (9 jornadas, 45 partidos), partidos los lunes, miércoles y viernes.
+**Proceso a automatizar:** con los goles y tarjetas de cada partido, actualizar tabla y goleo, aplicar suspensiones y avisar a los delegados el rol de la siguiente jornada.
 
 ## Lienzo de modelo de negocio
 | Bloque | Contenido |
 |---|---|
-| **Segmentos de clientes** | Equipos aficionados y sus delegados; jugadores y aficionados que consultan resultados; el organizador de la liga. |
-| **Propuesta de valor** | Una liga ordenada: tabla y goleo siempre correctos, sanciones aplicadas sin discusión y rol de la jornada enviado sin que el organizador haga cuentas ni escriba correos. |
-| **Canales** | App móvil de consulta; app de registro (Windows y Android); correo electrónico a cada delegado. |
-| **Relación con clientes** | Avisos automáticos por correo y consulta directa en la app; el organizador atiende aclaraciones. |
-| **Fuentes de ingreso** | *Fuera del alcance de esta entrega:* no se automatizan cuotas ni pagos. |
-| **Recursos clave** | Catálogo de equipos y jugadores, calendario precargado, la cancha, la base en Google Sheets, los workflows de n8n y las apps. |
-| **Actividades clave** | Capturar goles y tarjetas, validar, calcular posiciones y goleo, aplicar sanciones, cerrar la jornada y notificar el rol. |
-| **Socios clave** | Dueño de la cancha, árbitros, delegados de equipo. |
-| **Estructura de costos** | Renta de la cancha y árbitros *(montos: pedir al cliente; no se inventan)*. Herramientas: n8n Cloud, Google Workspace y Gmail dependen del plan o periodo de prueba vigente. |
+| **Segmentos de clientes** | Equipos aficionados y sus delegados (10 por torneo); jugadores y aficionados que consultan resultados; el organizador de la liga (el cliente que paga el servicio). |
+| **Propuesta de valor** | Una liga ordenada y confiable: tabla y sanciones correctas sin discusiones, y el rol enviado a tiempo a cada delegado, con el organizador dedicado a la liga y no a las cuentas. |
+| **Canales** | Correo a cada delegado; consulta de resultados desde el celular; registro del administrador al terminar cada partido. |
+| **Relación con clientes** | Avisos automáticos tras cada jornada y atención directa del organizador en aclaraciones. |
+| **Fuentes de ingreso** | (a) **Inscripción:** $200 por equipo = **$2,000** por torneo. (b) **Cuota de arbitraje:** $50 por equipo por partido jugado; 10 equipos × 9 jornadas × $50 = **$4,500** por torneo. Total: **$6,500** por torneo. *(Cifras acordadas para el cliente ficticio.)* Posibles ingresos extra, fuera de este proyecto: patrocinios. |
+| **Recursos clave** | La cancha, los árbitros, el catálogo de equipos y jugadores, el calendario del torneo, la base de datos en Google Sheets y la automatización en n8n Cloud. |
+| **Actividades clave** | Registrar goles y tarjetas, calcular posiciones y goleo, aplicar suspensiones, programar la siguiente jornada y avisar a los delegados. |
+| **Socios clave** | Dueño de la cancha, árbitros y delegados de cada equipo. |
+| **Estructura de costos** | Renta de la cancha y pago a árbitros *(montos por pedir al cliente; no se inventan)*. Herramientas: n8n Cloud y Google Workspace, según el plan o periodo de prueba vigente. Tiempo del organizador (lo que este proyecto reduce). |
 
-## Cómo se hace hoy (a mano) y cómo queda
-| | Antes (a mano) | Después (LIGA 360) |
-|---|---|---|
-| Captura | Papel o mensaje del árbitro, copiado después a una hoja. | El administrador elige el partido en la app y pulsa +/− por gol y tarjeta; el marcador se calcula solo. |
-| Validación | Se revisa con el ojo. | El servidor rechaza marcadores incoherentes, jugadores ajenos o suspendidos y partidos repetidos. |
-| Tabla, goleo y sanciones | Se recalculan a mano. | n8n las recalcula desde los partidos finalizados. |
-| Aviso a los equipos | Un mensaje por equipo, escrito a mano. | Un correo por delegado, preparado y enviado por el workflow. |
-
-> Este AS-IS es **conceptual**: describe el proceso típico, no una observación de campo medida.
+> Este proyecto no automatiza el cobro: ingresos y costos se describen para entender el negocio del cliente y justificar el ahorro de tiempo.
 
 ## Ahorro estimado
-Fórmula: **tiempo por operación a mano × operaciones por semana − tiempo del proceso automatizado.**
+Fórmula: **(tiempo por operación a mano × operaciones por semana) − tiempo del proceso automatizado.**
 
-| Operación semanal | Min. a mano (*medir*) | Veces por semana | Min. por semana |
+> ⚠️ Son **estimaciones con supuestos**, no mediciones. Los supuestos van marcados (S1 a S5) y se comparan con el cronómetro en la Misión 7; si la medición difiere, se corrige aquí.
+
+| Operación semanal (5 partidos) | Supuesto de tiempo a mano | Veces por semana | Min. por semana |
 |---|---|---|---|
-| Capturar y revisar los 5 partidos | | 1 | |
-| Actualizar tabla de posiciones (puntos, DG, desempates) | | 1 | |
-| Actualizar goleo y conteo de tarjetas | | 1 | |
-| Aplicar sanciones (5 amarillas, rojas) | | 1 | |
-| Avisar el rol y las sanciones a 10 delegados | | 1 | |
-| **Total** | | | |
+| Revisar y capturar los 5 resultados con goles y tarjetas | S1: 4 min por partido | 1 | **20** |
+| Actualizar la tabla de posiciones (puntos, DG, desempates) | S2: 15 min | 1 | **15** |
+| Actualizar goleo y conteo de amarillas por jugador | S3: 15 min | 1 | **15** |
+| Aplicar suspensiones (5 amarillas, roja) y verificarlas | S4: 10 min | 1 | **10** |
+| Armar el rol y avisar a 10 delegados + organizador | S5: 3 min por mensaje × 11 | 1 | **33** |
+| **Total a mano** | | | **93 min** |
 
-> Los tiempos se llenan con cronómetro en la Misión 7. **No se escribe ningún porcentaje de ahorro hasta tener la medición**: los beneficios descritos arriba son esperados, no medidos.
+| | Min. por semana |
+|---|---|
+| A mano (arriba) | 93 |
+| Automatizado: el administrador solo registra los 5 partidos (supuesto: 1.5 min por partido) | 7.5 |
+| **Ahorro estimado por semana** | **≈ 85.5 min (≈ 92 %)** |
+| **Ahorro estimado en el torneo (9 jornadas)** | **≈ 770 min ≈ 12.8 horas** |
+
+El ahorro real se confirma en `7-calidad.md` con 5 registros cronometrados a mano y automatizados.
