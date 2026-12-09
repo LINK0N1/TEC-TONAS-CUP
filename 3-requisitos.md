@@ -3,51 +3,46 @@
 ## Requisitos funcionales (8)
 | ID | Requisito | Se cumple si… | Prioridad |
 |---|---|---|---|
-| RF1 | El administrador autenticado registra el resultado de un partido con los goles y tarjetas de cada jugador; el marcador sale de esos goles. | Con la clave correcta y P023 (0-1; J0118 con 1 gol y 1 amarilla) el partido queda `FINALIZADO` con sus incidencias. Con clave incorrecta, el servidor responde 401/403 y no escribe nada. | Debe |
-| RF2 | El sistema valida cada registro, rechaza los inválidos con su motivo y no duplica. | De 9 capturas inválidas (marcador negativo, marcador con texto, goles que no suman el marcador, doble amarilla con roja, jugador ajeno al partido, jugador inexistente, jugador repetido, jornada no habilitada, jugador suspendido) las 9 se rechazan con su código y sin escribir. Repetir una captura idéntica responde «Ya registrado (sin duplicar)»; cambiar el marcador responde `PARTIDO_YA_REGISTRADO`. | Debe |
-| RF3 | Calcula la tabla de posiciones: victoria 3, empate 1, derrota 0; orden por puntos, DG, menos tarjetas y alfabético. | Con los partidos de las jornadas 1 a 4 la tabla coincide con la hoja `POSICIONES` calculada a mano, y un caso con puntos iguales se ordena por DG y luego por tarjetas. | Debe |
-| RF4 | Calcula el goleo individual y la acumulación de tarjetas por jugador. | El goleo ordena de mayor a menor; J0118 muestra amarillas del historial y del ciclo actual. | Debe |
-| RF5 *(restricción del caso)* | Suspende **a un jugador un partido** cuando acumula cinco amarillas (la roja directa también suspende un partido): se restan 5 conservando sobrantes e historial, la sanción es para el siguiente partido de su equipo y se marca cumplida al finalizar ese partido. | J0118 con 4 amarillas recibe la 5.ª → sanción `5 AMARILLAS` pendiente para el siguiente partido de su equipo (ciclo 0, historial 5); registrar ese partido con J0118 da `JUGADOR_SUSPENDIDO`; sin él, la sanción pasa a `CUMPLIDA`. | Debe |
-| RF6 | Genera el rol de la siguiente jornada (partidos con fecha y horario) a partir del calendario cargado. | Al cerrar la jornada 5, el correo muestra los 5 partidos de la jornada 6, con cada equipo una sola vez y 5 turnos distintos (lunes 2, miércoles 1, viernes 2). | Debe |
-| RF7 | Al registrarse el último partido de una jornada, y sin más intervención, envía por correo a cada delegado su resultado, la clasificación, su próximo partido y sus sanciones, y al organizador un informe general. | Con `modo_correo = TEST` y los 5 partidos registrados llegan 11 correos `[PRUEBA]`, y `NOTIFICACIONES` queda `ENVIADO_TEST` con su `mensaje_id`. Con el modo `OFF` no sale ninguno. | Debe |
-| RF8 | Permite consultar resultados, calendario, posiciones, goleo y sanciones. | Sin clave, la consulta devuelve esas secciones y **ningún correo**; sin red, la app muestra la última consulta con su fecha. | Debe |
+| RF1 | El administrador registra el resultado de un partido en el formulario: marcador, goleadores, amarillas y rojas directas por dorsal. | Al enviar *J1 · Buhos vs Real Dayo*, 2-1, goleadores local `9, 11`, visitante `7`, amarilla local `4`, aparece 1 fila en `Partidos` (`FINALIZADO`) y 4 filas en `Incidencias` (3 `Gol`, 1 `Amarilla`). | Debe |
+| RF2 | El sistema valida cada captura; si es inválida no escribe nada, la anota en `Errores` con su motivo y avisa al organizador. | De 8 capturas inválidas (partido fuera del calendario, jornada que aún no toca, goles con texto, goleadores que no suman el marcador, dorsal inexistente, dorsal con letras, amarilla y roja al mismo jugador, 3 amarillas al mismo jugador) las 8 quedan en `Errores`, 0 filas nuevas en `Partidos` y llega 1 correo «Captura rechazada» por cada una. Capturar dos veces el mismo partido se rechaza con «ya tiene resultado». | Debe |
+| RF3 | Calcula la tabla de posiciones: victoria 3, empate 1, derrota 0; desempate por diferencia de goles, menos tarjetas y nombre. | Con la jornada 1 (un 3-0, un 1-0, un 1-1 y dos 0-0) la hoja `Posiciones` pone 1.º al que ganó 3-0 (3 pts, DG +3) y 2.º al que ganó 1-0 (3 pts, DG +1). | Debe |
+| RF4 | Calcula la tabla de goleo y el acumulado de amarillas de cada jugador. | Con un jugador que anota 2 goles, `Goleo` lo muestra 1.º con 2; `Sanciones` muestra las amarillas de su historial y su contador actual. | Debe |
+| RF5 *(restricción del caso)* | **Un jugador que acumula 5 amarillas se suspende un partido** (la roja directa también suspende uno): se restan 5 del contador conservando sobrantes e historial; la suspensión es para el siguiente partido de su equipo y se marca cumplida cuando su equipo juega ese partido. | El dorsal 10 de Buhos recibe una amarilla en cada jornada 1 a 5 → `Sanciones`: historial 5, contador 0, pendientes 1. Capturarlo en la jornada 6 se rechaza con «está suspendido en la jornada 6»; sin él se acepta y la suspensión pasa a cumplida (pendientes 0); en la jornada 7 ya puede jugar. | Debe |
+| RF6 | Genera el rol de la siguiente jornada con día, fecha y turno, a partir de un calendario todos contra todos. | Las 9 jornadas suman 45 partidos distintos, cada equipo juega una vez por jornada y en 5 turnos distintos; al cerrar la jornada 1, la hoja `Rol` muestra los 5 partidos de la jornada 2 con la fecha del lunes 2026-12-14 en adelante. | Debe |
+| RF7 | Al registrarse el último partido de una jornada, y sin más intervención, envía a cada delegado su resultado, la tabla, el goleo, sus suspendidos y su próximo partido. | Con 4 de 5 partidos capturados no sale ningún correo; al capturar el 5.º llegan 10 correos «Jornada N cerrada · *equipo*» y `Avisos` marca la fecha de envío de cada uno. | Debe |
+| RF8 | Envía al organizador un informe del cierre (todos los resultados, tabla, suspendidos y rol completo) y le avisa si el domingo la jornada sigue incompleta. | Al cerrar la jornada llega 1 correo «Informe» al organizador. Si el domingo a las 21:00 faltan 2 partidos, llega «Jornada N incompleta» con esos 2 partidos y ningún delegado recibe el rol. | Debe |
 
 ## Requisitos no funcionales (3)
 | ID | Requisito | Se cumple si… | Prioridad |
 |---|---|---|---|
-| RNF1 | **Autonomía en la nube:** todo lo posterior al registro corre solo en n8n Cloud (al cerrar la jornada y cada domingo 21:00), sin computadoras del equipo encendidas. | Con las computadoras apagadas, *Executions* de n8n muestra la corrida de las 21:00 terminada con éxito. | Debe |
-| RNF2 | **Seguridad y datos simulados:** ningún secreto en el repositorio, escritura solo con clave, y solo datos ficticios. | Una búsqueda de la clave en el repositorio da 0 resultados; POST sin clave se rechaza; todos los datos son inventados. | Debe |
-| RNF3 | **Integridad y robustez:** repetir un proceso no duplica estadísticas ni correos; un error se informa con un mensaje claro. | Ejecutar dos veces seguidas con los mismos datos deja la misma tabla y 0 correos adicionales; con la red cortada, la app informa el error y no marca el partido como guardado. | Debería |
+| RNF1 | **Autonomía en la nube:** después de enviar el formulario todo corre en Google Apps Script, sin computadoras del equipo encendidas; además corre solo cada domingo a las 21:00. | Con las computadoras apagadas, *Ejecuciones* de Apps Script muestra `procesarJornada` (activador semanal) y `alEnviarFormulario` (activador del formulario) terminadas con éxito. | Debe |
+| RNF2 | **Seguridad y datos simulados:** ningún correo, contraseña ni clave escrita en el código; la hoja con acceso restringido; solo datos inventados. | La prueba automática «Sin secretos» pasa (0 correos en `flujo/*.gs`); el correo del organizador está en *Propiedades del script*; la hoja muestra «Acceso restringido»; nombres y correos son ficticios. | Debe |
+| RNF3 | **Integridad:** repetir un proceso no duplica partidos ni correos, y un correo que falla se reintenta solo. | Correr `procesarJornada` después de un cierre envía 0 correos adicionales; si un correo rebota queda en `Errores` y en la siguiente ejecución se envía solo ese. | Debe |
 
-## Cómo se consolidaron los requisitos anteriores (13 RF y 9 RNF)
+## Cómo se consolidaron los requisitos anteriores (13 RF y 9 RNF, versión con apps y n8n)
 | Antes | Ahora |
 |---|---|
-| RF-01 autenticar, RF-02 consultar, RF-03 capturar, RF-04 guardar | **RF1** |
-| RF-05 rechazar y consultar estado, RF-12 reintento, RNF-03 integridad | **RF2** y **RNF3** |
-| RF-06 tabla | **RF3** |
-| RF-07 goleo y disciplina | **RF4** |
-| RF-08 sanciones | **RF5** |
-| RF-09 cierre de jornada, RF-10 correo | **RF7** (y el rol, **RF6**) |
-| RF-11 consulta pública, RF-13 copia local | **RF8** |
-| RNF-09 nube | **RNF1** |
-| RNF-02 seguridad | **RNF2** |
-| RNF-01 usabilidad, RNF-04 disponibilidad, RNF-05 portabilidad, RNF-06 mantenibilidad, RNF-07 rendimiento, RNF-08 concurrencia | Se integran en RNF3 o se pasan a limitaciones conocidas (`7-calidad.md`) |
+| RF-01 autenticar, RF-02 consultar, RF-03 capturar, RF-04 guardar | **RF1** (formulario; ya no hay apps ni clave de acceso) |
+| RF-05 rechazar, RF-12 reintento, RNF-03 integridad | **RF2** y **RNF3** |
+| RF-06 tabla · RF-07 goleo y disciplina · RF-08 sanciones | **RF3** · **RF4** · **RF5** |
+| RF-09 cierre de jornada, RF-10 correo | **RF6** y **RF7** |
+| RF-11 consulta pública, RF-13 copia local | Se quitan (eran de las apps, que la guía no permite) |
+| RNF-09 nube · RNF-02 seguridad | **RNF1** · **RNF2** |
+| RNF-01, 04, 05, 06, 07, 08 | Pasan a limitaciones conocidas (`7-calidad.md`) |
 
 ## Alcance
-**Dentro:** registro de partidos, tabla, goleo, suspensiones, rol de la siguiente jornada y avisos por correo.
-**Fuera** (no se automatiza): cobros y pagos, alta de equipos y jugadores (están precargados y son ficticios), corrección de resultados ya finalizados, presencia física de jugadores en la cancha, trofeos y escudos.
-Las aplicaciones solo son la forma de capturar y consultar; **el entregable es el proceso automático**.
+**Dentro:** captura de resultados, tabla, goleo, suspensiones, rol de la siguiente jornada y avisos por correo.
+**Fuera:** cobro de inscripciones y arbitrajes, alta de equipos y jugadores (precargados y ficticios), corrección de resultados ya registrados, registro de alineaciones, autogoles.
 
 ## Reglas de negocio
 | ID | Regla |
 |---|---|
-| RN-01 | 10 equipos de 22 jugadores; todos contra todos a una vuelta: 9 jornadas, 45 partidos, calendario precargado. |
-| RN-02 | Cada equipo juega un partido por jornada, en 5 turnos: lunes 18-20 y 21-23, miércoles 18-20, viernes 18-20 y 21-23. |
-| RN-03 | Victoria 3, empate 1, derrota 0; desempate: DG, menos tarjetas (amarillas + rojas), nombre. |
-| RN-04 | Cinco amarillas acumuladas = un partido de suspensión; se descuentan 5; sobrantes e historial se conservan. |
-| RN-05 | Doble amarilla = expulsión, cuentan ambas; sin suspensión extra salvo por acumulación. Roja directa = expulsión y un partido. No se combinan en la captura. |
-| RN-06 | La sanción cae en el siguiente partido de su equipo; si no hay, queda `SIN_PARTIDO`; se marca cumplida al finalizar el partido (no acredita presencia). |
-| RN-07 | No se aceptan incidencias de jugadores suspendidos, inexistentes, inactivos o ajenos al partido. |
-| RN-08 | Solo se registra la jornada habilitada; un partido finalizado no se sobrescribe. |
-| RN-09 | La jornada termina al registrarse todos sus partidos; eso activa el cierre y la notificación. |
-| RN-10 | `modo_correo`: `OFF` no envía, `TEST` redirige todo al correo de prueba, `REAL` envía a los delegados. |
+| RN-01 | 10 equipos de 22 jugadores (dorsales 1 a 22); todos contra todos a una vuelta: 9 jornadas, 45 partidos. |
+| RN-02 | Cada equipo juega un partido por jornada en uno de 5 turnos: lunes 6-8 pm y 9-11 pm, miércoles 6-8 pm, viernes 6-8 pm y 9-11 pm. |
+| RN-03 | Victoria 3, empate 1, derrota 0; desempate: diferencia de goles, menos tarjetas (amarillas + rojas), nombre. |
+| RN-04 | 5 amarillas acumuladas = 1 partido de suspensión; se restan 5; sobrantes e historial se conservan. |
+| RN-05 | Doble amarilla en un partido = expulsión (cuentan las dos, sin suspensión extra). Roja directa = 1 partido. Amarilla y roja al mismo jugador no se combinan en la captura. |
+| RN-06 | La suspensión se cumple en el siguiente partido de su equipo. |
+| RN-07 | No se aceptan incidencias de jugadores suspendidos o que no pertenecen al equipo. |
+| RN-08 | Solo se captura la jornada habilitada (la primera con partidos pendientes); un partido registrado no se sobrescribe. |
+| RN-09 | La jornada se cierra cuando están sus 5 partidos; eso dispara el cálculo y los correos. |

@@ -1,18 +1,17 @@
 # Misión 7 · Calidad
 
-> Aquí solo van resultados **medidos u observados**. Lo que todavía no se mide queda marcado como pendiente; no se rellena con estimaciones (las estimaciones están en `2-negocio.md`).
+> Aquí solo van resultados **medidos u observados**. Lo que falta medir está marcado con ☐.
 
 ## 1. Indicadores (antes y después)
-**Cómo se mide:** con los **mismos 5 registros** (5 partidos de la jornada 5, dos de ellos con un error plantado: un jugador de otro equipo y un marcador que no coincide). Una persona hace el proceso a mano y otra lo cronometra; después se cronometra el proceso automatizado.
+**Cómo se mide:** con los **mismos 5 registros** (los 5 partidos de una jornada, dos con un error plantado: un goleador de otro equipo y goleadores que no suman el marcador). Uno hace el proceso a mano sobre una copia de la hoja (tabla, goleo, sanciones y 11 avisos) y el otro cronometra; después se cronometra el proceso automatizado.
 
 | Indicador | Antes (a mano) | Después (automatizado) | Cómo se midió |
 |---|---|---|---|
-| Tiempo por operación: de registrar los 5 partidos a tener tabla, goleo y sanciones actualizados (min) | **pendiente** | **pendiente** | Cronómetro de la persona que mide; mismo conjunto de datos |
-| Errores: capturas incorrectas o cálculos mal hechos que llegan a la tabla (de 5 registros, 2 con error plantado) | **pendiente** | **pendiente** | Comparar contra la tabla de referencia de `pruebas/cierre-jornada.js` |
-| Propio del caso: minutos entre registrar el último partido y que el delegado vea su aviso con rol y sanciones | **pendiente** | **pendiente** | Hora del último guardado y hora del correo recibido |
+| Tiempo por jornada: de tener los 5 resultados a tabla, goleo, sanciones y avisos listos (min) | ☐ | ☐ | Cronómetro; mismo conjunto de datos |
+| Errores: de 2 errores plantados, cuántos llegan a la tabla | ☐ | ☐ | Comparar la tabla obtenida con la tabla correcta |
+| Propio del caso: minutos entre capturar el último partido y que el delegado tenga el rol en su correo | ☐ | ☐ | Hora del envío del formulario y hora del correo recibido |
 
-**Hoja de medición** (llenar al cronometrar):
-| Registro | Tiempo a mano (min) | Tiempo con LIGA 360 (min) | ¿Error detectado? |
+| Registro | Tiempo a mano (min) | Tiempo automatizado (min) | ¿Error detectado? |
 |---|---|---|---|
 | 1 | | | |
 | 2 | | | |
@@ -21,47 +20,51 @@
 | 5 | | | |
 | **Total** | | | |
 
-Ahorro = (a mano − automatizado) / a mano, calculado **solo** con estos números.
+Ahorro medido = (a mano − automatizado) / a mano.
 
-## 2. Pruebas (una por requisito definitivo)
-**Cómo leer «Obtenido»:** *simulado* = salida real del motor (WF-00) ejecutado en local con `node` sobre los datos ficticios; *pendiente (n8n real)* = falta correrlo contra n8n Cloud y Gmail. `Pasa` indica si el resultado obtenido coincide con lo esperado.
+## 2. Pruebas (una por requisito)
+Se ejecutan en la hoja real con Apps Script. **Obtenido** y **Pasa** se llenan con lo que se vio en la corrida (captura en `evidencias/`).
 
 | Prueba | Requisito | Datos de entrada | Esperado | Obtenido | Pasa |
 |---|---|---|---|---|---|
-| P1 | RF1 | `registrar_partido` P023, 0-1, J0118 con 1 gol y 1 amarilla | Partido `FINALIZADO` con sus incidencias | *Simulado:* «Resultado registrado y estadísticas actualizadas». *Clave incorrecta (401/403): pendiente (n8n real)* | Sí (simulado); clave: pendiente |
-| P2 | RF2 | 9 capturas inválidas (negativo, texto, goles que no suman, doble amarilla con roja, jugador ajeno, inexistente, repetido, jornada no habilitada, suspendido); luego repetir P023 igual y con otro marcador | 9 rechazos con su código; repetido sin duplicar; cambio = 409 | *Simulado:* `MARCADOR_O_INCIDENCIAS_INVALIDAS` (×2), `GOLES_NO_COINCIDEN_CON_MARCADOR`, `INCIDENCIA_INVALIDA`, `JUGADOR_INVALIDO_O_DUPLICADO` (×3), `JORNADA_NO_HABILITADA`, `JUGADOR_SUSPENDIDO: J0201`; repetido: «Ya registrado (sin duplicar)»; cambio: `PARTIDO_YA_REGISTRADO` | Sí (simulado) |
-| P3 | RF3 | Partidos de las jornadas 1 a 4 | Tabla igual a la hoja `POSICIONES`; empate de puntos resuelto por DG | *Simulado:* idéntica a la hoja. En 3 puntos, Cruz Atiuh (DG −5) queda antes que Tulos (DG −8) | Sí (simulado) |
-| P4 | RF4 | Mismos partidos | Goleo ordenado y tarjetas por jugador; J0118 con 4 amarillas en el ciclo | *Simulado:* goleo idéntico a la hoja (1.º Andrés Mendoza Torres, 3 goles); J0118: 4 amarillas en total y en el ciclo | Sí (simulado) |
-| P5 | RF5 | P023 con la 5.ª amarilla de J0118; después P027 con y sin J0118 | Sanción para el siguiente partido de su equipo; ciclo 0, historial 5; bloqueo; `CUMPLIDA` | *Simulado:* sanción `P023-J0118-0` «5 AMARILLAS» para P027; J0118 pasa de 4/4 a 5/0; con J0118 en P027 → `JUGADOR_SUSPENDIDO: J0118`; sin él → `CUMPLIDA` | Sí (simulado) |
-| P6 | RF6 | Cierre de la jornada 5 | 5 partidos de la jornada 6, cada equipo una vez, 5 turnos distintos | *Simulado:* P026 a P030 con 2 partidos el lunes, 1 el miércoles y 2 el viernes; los 10 equipos aparecen una vez | Sí (simulado) |
-| P7 | RF7 | Jornada 5 completa con `modo_correo = TEST`; luego `OFF` | 11 correos `[PRUEBA]` y `ENVIADO_TEST`; con `OFF`, ninguno | *Simulado:* 11 mensajes preparados (10 delegados + organizador) y 0 con `OFF`. *Envío real y estado en `NOTIFICACIONES`: pendiente (n8n real; Gmail rechazó el envío anterior)* | Pendiente |
-| P8 | RF8 | `GET …/consulta?recurso=resumen` sin clave | Secciones públicas sin correos | *Simulado:* `equipos` (10), `jugadores` (220), `partidos` (45), `jornadas`, `posiciones`, `goleadores`, `sanciones`; el texto de la respuesta no contiene «correo». *App sin red: pendiente* | Sí (simulado); app: pendiente |
-| P9 | RNF1 | Con las computadoras apagadas, esperar el domingo 21:00 o el cierre de jornada | Ejecución terminada con éxito en *Executions* | **Pendiente (n8n real)**; los exports dicen `active: false` | Pendiente |
-| P10 | RNF2 | POST sin clave; búsqueda de la clave en el repositorio; revisión de datos | Rechazo; 0 resultados; datos ficticios | *Búsqueda de claves en el árbol actual: 0 coincidencias.* POST sin clave: pendiente (n8n real) | Parcial |
-| P11 | RNF3 | Repetir P023 igual; dos ejecuciones seguidas de WF-04 | Misma tabla, 0 correos adicionales | *Simulado:* repetir P023 → «Ya registrado (sin duplicar)», sin escribir. *Doble ejecución de WF-04: pendiente (n8n real)* | Parcial |
+| P1 | RF1 | *J1 · Buhos vs Real Dayo*, 2-1, goleadores `9, 11` y `7`, amarilla local `4` | 1 fila en `Partidos` y 4 en `Incidencias` | ☐ | ☐ |
+| P2 | RF2 | Las 8 capturas inválidas de RF2 y el mismo partido dos veces | 8 + 1 filas en `Errores`, 0 filas nuevas en `Partidos`, correo «Captura rechazada» por cada una | ☐ | ☐ |
+| P3 | RF3 | Jornada 1 con un 3-0, un 1-0, un 1-1 y dos 0-0 | 1.º el del 3-0 (DG +3), 2.º el del 1-0 (DG +1) | ☐ | ☐ |
+| P4 | RF4 | Un jugador con 2 goles | 1.º en `Goleo` con 2 | ☐ | ☐ |
+| P5 | RF5 | Dorsal 10 de Buhos con amarilla en las jornadas 1 a 5; después capturarlo en la 6 | Historial 5, contador 0, pendientes 1; en la jornada 6 rechazo «está suspendido» | ☐ | ☐ |
+| P6 | RF6 | Cierre de la jornada 1 | `Rol` con los 5 partidos de la jornada 2, cada equipo una vez, 5 turnos | ☐ | ☐ |
+| P7 | RF7 | Capturar 4 partidos y luego el 5.º | 0 correos con 4; 10 correos a delegados con el 5.º | ☐ | ☐ |
+| P8 | RF8 | Cierre de jornada; luego dejar la siguiente a medias y correr `procesarJornada` | Informe al organizador; «Jornada N incompleta» con los partidos faltantes | ☐ | ☐ |
+| P9 | RNF1 | Computadoras apagadas el domingo a las 21:00 | `procesarJornada` en *Ejecuciones* con estado Completado | ☐ | ☐ |
+| P10 | RNF2 | Prueba «Sin secretos», propiedades del script y acceso de la hoja | 0 correos en el código; hoja restringida | ☐ | ☐ |
+| P11 | RNF3 | Correr `procesarJornada` dos veces tras un cierre | 0 correos adicionales | ☐ | ☐ |
 
-**Pruebas automáticas incluidas en `/pruebas`:**
+**Pruebas automáticas** (corren el código real de `/flujo` con Google simulado):
+
 | Comando | Qué comprueba | Resultado |
 |---|---|---|
-| `node pruebas/motor.test.js` | 14 reglas: acceso, estado, rechazos (RN-07 a RN-09), cinco amarillas, no duplicar, cierre de jornada | **14/14 pasan** |
-| `node pruebas/equivalencia.test.js` | Que el motor único da **exactamente** lo mismo que los 4 workflows anteriores en 41 escenarios y que el motor existe una sola vez | **44/44 pasan** |
-| `node pruebas/cierre-jornada.js` | Cierre de la jornada 5 de punta a punta (ver `6-flujo.md`) | Salida en `evidencias/cierre-jornada-5-simulado.txt` |
-| `python -I test_model.py` (en `apps/Liga360_Registro_Android`) | Lógica de captura de la app: tarjetas y marcador | **2/2 pasan** |
+| `node pruebas/motor.test.js` | 24 casos: calendario, 8 rechazos, no duplicar, captura válida, 5 amarillas con sobrantes, roja directa, tabla y goleo, cierre con 11 correos, domingo sin duplicar, jornada incompleta, reintento de correo, torneo completo, sin lógica repetida y sin secretos | ☐ (anotar «24/24 pasan» al correrlo) |
 
 ## 3. Revisión de código (cruzada)
-Cada integrante revisa lo que hizo el otro; lo que se encuentra se corrige y se anota el commit. *Revisor: ____ revisó el trabajo de ____ (completar).*
+*Revisor: ____ revisó el trabajo de ____ (completar).* Cada hallazgo se corrigió y se anota el commit.
 
 | Revisión | Sí / No | Dónde (archivo y línea) | Hallazgo y corrección | Commit de la corrección |
 |---|---|---|---|---|
-| Hay lógica repetida en dos o más lugares | **Sí** | `flujo/Liga360_WF01_Admin.json`, `WF02`, `WF03`, `WF04`, código de su nodo *Code*, líneas 1 a 36 | `decode()`, `calculate()` y auxiliares estaban copiados 4 veces. Se movieron a un solo nodo en `flujo/Liga360_WF00_Motor_comun.json`; la prueba `equivalencia.test.js` confirma que los resultados son iguales | ____ |
-| Hay archivos o código que no se usan | **Sí** | `apps/Liga360_Registro_Login/diagnostico.bat`; `GUIA_revision1.md` (arquitectura anterior); `Ejecutables y Archivos/Liga360Registro.rar` | Se quitaron del repositorio; los ejecutables se entregan aparte | ____ |
-| Las versiones del archivo coinciden con la ficha del stack | **No (pendiente)** | `apps/Liga360_Registro_Login/requirements.txt` (`requests>=2.32,<3`, `pyinstaller>=6,<7`) y los `requirements.txt` de las apps Flet | Fijar `requests==` y `pyinstaller==` con la versión consultada y copiarla a la ficha de `5-herramientas.md` | ____ |
-| Hay páginas web, HTML o archivos de interfaz que el proyecto no pide | **No hay HTML**; hay 3 interfaces propias | `apps/` | Dependen de la autorización escrita del docente (ver `5-herramientas.md`) | n/a |
-| Hay contraseñas o datos fijos escritos dentro del código | **Sí** | `Ejecutables y Archivos/Link para APK.md` (línea ____) | Contenía una clave de acceso del árbitro. Se eliminó el archivo y **se debe rotar la clave en n8n** y comprobar que la anterior ya no funciona. Las apps no traen claves: la piden al abrir | ____ |
+| Hay lógica repetida en dos o más lugares | **Sí (versión anterior)** | Versión anterior: `Código.gs` (`alEnviarResultado` y `alEnviarIncidencia`), `Motor.gs` (`validarResultado` y `validarIncidencia`) | La lectura de campos y la validación de jornada estaban copiadas. Ahora hay una sola `leerCaptura` y una sola `validarCaptura` en `Motor.gs` | ____ |
+| Hay archivos o código que no se usan | **Sí (versión anterior)** | Versión anterior: `Motor.gs` (`calcularSaldos`); hojas `Pagos`, `Saldos`, `Contactos`; carpetas `apps/` y n8n | El cobro no es parte del caso. Se quitaron la función y las carpetas; ☐ borrar las hojas `Pagos`, `Saldos` y `Contactos` | ____ |
+| Las versiones del archivo coinciden con la ficha del stack | ☐ | `flujo/versiones.md` y `5-herramientas.md` | Llenar clasp y Node.js en ambos | ____ |
+| Hay páginas web, HTML o archivos de interfaz que el proyecto no pide | **No** | — | El disparador es Google Forms; ya no hay apps | n/a |
+| Hay contraseñas o datos fijos escritos dentro del código | **No** (antes **Sí**) | Versión anterior: `Ejecutables y Archivos/Link para APK.md` | Tenía una clave de acceso; se borró el archivo. ☐ Dar de baja la credencial Header Auth y desactivar los workflows en n8n. El correo del organizador vive en *Propiedades del script* | ____ |
+
+**Otros hallazgos de la revisión, corregidos en `Motor.gs`:**
+| Hallazgo (versión anterior) | Corrección |
+|---|---|
+| `generarRol` emparejaba por la tabla desde la jornada 2: los equipos podían repetir rival | `generarCalendario`: calendario todos contra todos (método del círculo) |
+| `validarIncidencia` no revisaba suspensiones: un suspendido podía jugar | `validarCaptura` rechaza a quien tenga suspensión pendiente |
+| `procesarJornada` mandaba el rol aunque faltaran partidos | Solo se cierra la jornada con sus 5 partidos; si falta alguno, se avisa al organizador |
 
 ## 4. Limitaciones conocidas
-- Google Sheets no bloquea escrituras simultáneas: un administrador a la vez.
-- No se pueden corregir resultados ya finalizados.
-- No se comprueba la presencia física del jugador al marcar cumplida una suspensión.
-- Un correo de delegado inválido no genera aviso; su fila queda en `PENDIENTE`.
-- Depende de que n8n Cloud siga activo y de que las credenciales de Google y Gmail estén vigentes.
+- No se registra la alineación: un suspendido solo se detecta si se le captura un gol o una tarjeta.
+- No se capturan autogoles.
+- Los resultados ya registrados se corrigen en la hoja, no desde el formulario.
+- Gmail gratuito: 100 destinatarios al día.

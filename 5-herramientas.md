@@ -1,75 +1,51 @@
 # Misión 5 · Las herramientas
 
 ## Comparación de 3 opciones
-Calificaciones de 1 a 5 (propuesta del equipo; cada integrante debe poder defenderlas). Las opciones A, B y C salen del catálogo de la guía; la interfaz de A se trata aparte (ver *Interfaces propias*).
+Calificaciones de 1 a 5 (propuesta del equipo). Las tres opciones salen del catálogo de la guía.
 
-| Criterio | Peso | A · n8n Cloud + Google Sheets + Python | B · Google Apps Script + Forms | C · Python + GitHub Actions |
+| Criterio | Peso | A · Google Apps Script + Forms + Sheets | B · Python + GitHub Actions | C · n8n Cloud (prueba) |
 |---|---|---|---|---|
-| Cumple la restricción del caso (cinco amarillas y desempates) | 3 | 4 | 4 | 5 |
+| Cumple la restricción del caso (5 amarillas = 1 partido) | 3 | 5 | 5 | 4 |
 | Corre en la nube, sin mi computadora encendida | 3 | 5 | 5 | 5 |
-| Tiene el disparador que necesito (al cerrar la jornada, domingo 21:00) | 3 | 5 | 5 | 3 |
+| Tiene el disparador que necesito (formulario del domingo y reloj semanal) | 3 | 5 | 2 | 5 |
 | La sabemos usar o aprender en el tiempo del proyecto | 2 | 4 | 4 | 3 |
-| Es gratis o su versión de prueba alcanza | 1 | 3 | 5 | 5 |
-| Se puede exportar y guardar en el repositorio | 1 | 5 | 4 | 5 |
-| *Propio del caso:* captura usable de goles y tarjetas por jugador (22 por equipo) | 3 | 5 | 2 | 2 |
-| **Total ponderado** | | **73** | **65** | **61** |
+| Es gratis o su versión de prueba alcanza | 1 | 5 | 5 | 1 |
+| Se puede exportar y guardar en el repositorio | 1 | 4 | 5 | 4 |
+| *Propio del caso:* el delegado recibe el correo sin que nadie haga nada después de capturar | 3 | 5 | 2 | 5 |
+| **Total ponderado** | | **77** | **60** | **68** |
 
-- **A (elegida):** n8n da el webhook, el reloj y el cierre automático; se exporta como `.json`; Google Sheets guarda la base. Costo: depende del plan o periodo de prueba de n8n Cloud.
-- **B:** buena integración con Sheets y Gmail, pero un formulario para goles y tarjetas por jugador es lento y propenso a errores.
-- **C:** buena para la lógica, pero un disparador «al guardar» exige un servidor propio y leer Sheets desde Actions requiere credenciales extra.
+- **A (elegida):** el formulario dispara el script al instante, Sheets guarda los datos y Gmail envía los correos, todo con una cuenta gratuita. La guía la recomienda para el caso 30.
+- **B:** buena para la lógica, pero GitHub Actions no tiene un disparador «al enviar el formulario»: habría que revisar la hoja cada pocos minutos y conectar Google con credenciales extra.
+- **C:** fue nuestra primera versión. Funciona, pero la prueba gratuita dura 14 días, la guía no la lista para el caso 30 y la captura con apps propias no está permitida.
 
 ## Ficha del stack
-Una fila por cada pieza del repositorio. «Tipo» usa solo las opciones de la guía. Las versiones se consultaron en el archivo o en la herramienta indicada en la última columna.
+Una fila por cada pieza del repositorio. «Tipo» usa solo las opciones de la guía. Cada versión se consultó en la herramienta indicada en la última columna.
 
 | Pieza | Tipo | Versión exacta | Qué hace en mi proyecto | Qué otra opción descarté y por qué | Dónde se consultó |
 |---|---|---|---|---|---|
-| Python | Lenguaje de programación | 3.13.5 | Lenguaje de las apps de registro y consulta. | Kotlin o JavaScript móvil: el equipo domina Python. | `python313.dll` del ejecutable |
-| JavaScript | Lenguaje de programación | Motor de n8n Cloud; Node.js 22.23.4 para las pruebas locales | Reglas deportivas en el nodo *Code* de n8n (el motor único) y las pruebas `.test.js`. Justificado: n8n solo ejecuta JavaScript en sus nodos de código. | Python dentro de n8n: no disponible en n8n Cloud. | `node --version` |
-| Flet | Framework | 1.1.4 | Interfaz de la app de consulta y de la de registro Android. | Kivy: más difícil de empaquetar para Android. | `requirements.txt` (`flet==1.1.4`) |
-| CustomTkinter | Librería | 5.2.2 | Interfaz de la app de registro para Windows. | Tkinter sin estilos: aspecto pobre. | `requirements.txt` y `dist-info` del ejecutable |
-| Requests | Librería | **____** | Llamadas HTTP a los webhooks de n8n. | `urllib`: más código para lo mismo. | `pip show requests` |
-| PyInstaller | Librería | **____** | Empaqueta la app de Windows en un ejecutable (`compilar.bat`). | Pedir al usuario instalar Python. | `pip show pyinstaller` |
-| n8n Cloud (versión de prueba) | Herramienta sin código | **____** | Ejecuta los 5 workflows: webhooks, reloj, cierre de jornada y correos. | Apps Script y Python + Actions (ver comparación). | n8n → Help → About |
-| Google Sheets API | Servicio o API | v4 (`values:batchGet` y `batchUpdate`) | Base de datos de 12 pestañas, leída y escrita solo por n8n. | SQLite o SQL Server: más infraestructura para el cliente. | URL de los nodos HTTP del export |
-| Gmail API (nodo *Gmail* de n8n, `typeVersion` 2.2) | Servicio o API | API v1; nodo 2.2 | Envía los correos a delegados y organizador, con OAuth2. | Telegram: los delegados usan correo. | `flujo/Liga360_WF04_Correos.json` |
-| Excel (`Liga360_DB.xlsx`) | Formato de datos | Office Open XML (`.xlsx`) | Datos iniciales ficticios que se importaron a Google Sheets. | CSV: pierde las 12 pestañas. | `base-de-datos/` |
-| JSON | Formato de datos | RFC 8259 | Intercambio entre apps y webhooks y export de los workflows. | XML: más pesado. | — |
+| JavaScript (motor V8 de Apps Script) | Lenguaje de programación | `V8` | Toda la lógica: calendario, validación, tabla, goleo, sanciones y textos de los correos. | Python: obligaba a usar GitHub Actions, sin disparador de formulario. | `flujo/appsscript.json` → `runtimeVersion` |
+| Google Apps Script | Herramienta sin código | Proyecto con runtime `V8`, zona `America/Mexico_City` *(Apps Script no publica número de versión)* | Corre el código en la nube y da los activadores (al enviar el formulario y domingo 21:00). | n8n Cloud: prueba de 14 días. | `flujo/appsscript.json` |
+| Google Forms | Servicio o API | Servicio `FormApp` de Apps Script *(sin número de versión)* | Disparador: el formulario «Resultado de partido» que llena el administrador. | Formulario de n8n: dependía de la prueba de n8n. | Editor de Apps Script ▸ Servicios |
+| Google Sheets | Servicio o API | Servicio `SpreadsheetApp` *(sin número de versión)* | Base de datos: Equipos, Jugadores, Partidos, Incidencias y hojas de salida. | SQLite: se borra en Actions y el organizador no lo puede abrir. | Editor de Apps Script ▸ Servicios |
+| Gmail (MailApp) | Servicio o API | Servicio `MailApp` *(sin número de versión)*; límite de 100 destinatarios al día en cuenta gratuita | Envía los correos de cierre y los avisos al organizador. | Telegram: los delegados usan correo. | Editor de Apps Script ▸ Servicios |
+| clasp | Herramienta sin código | `____` | Baja el código del proyecto a `/flujo` para subirlo con git (`clasp pull`). | Copiar y pegar a mano: no garantiza que el repositorio tenga lo que corre. | `clasp --version` |
+| Node.js | Framework | `____` | Solo para correr las pruebas locales (`node pruebas/motor.test.js`); no corre en producción. | Probar solo en el editor: no queda registro reproducible. | `node --version` |
+| JSON | Formato de datos | RFC 8259 | Manifiesto `appsscript.json`. | — | — |
 
-> ⚠️ Los campos **`____`** se llenan con el comando de la última columna **antes de entregar**, y después se fijan igual en `requirements.txt` (por ejemplo `requests==X.Y.Z` y `pyinstaller==X.Y.Z`, sin rangos).
-> Herramientas de compilación de APK (no están en el repositorio): Flutter, JDK y Android SDK; versiones con `flet doctor`. *(anotar aquí: Flutter ____ · JDK ____ · Android SDK ____)*
-
-### Versiones de los nodos de n8n (fijadas en el export)
-Webhook 2.2 · Code 2 · HTTP Request 4.2 · IF 2.4 · Respond to Webhook 1.5 · Schedule Trigger 1.2 · Manual Trigger 1 · Execute Workflow 1.4 · Execute Workflow Trigger 1.3 · Gmail 2.2.
-
-### Archivos del repositorio y su razón
-| Archivo o carpeta | Para qué sirve |
-|---|---|
-| `flujo/` | Los 5 workflows exportados: WF-00 (motor único) y WF-01 a WF-04. |
-| `apps/Liga360_Registro_Login` | App de registro para Windows (`main.py`, `api.py`, `compilar.bat`, `icon.ico`). |
-| `apps/Liga360_Registro_Android` | La misma app de registro para Android (`src/main.py`, `model.py`, `api.py`) y su prueba `test_model.py`. |
-| `apps/Liga360_Movil` | App móvil de consulta. |
-| `base-de-datos/Liga360_DB.xlsx` | Base inicial ficticia. |
-| `pruebas/` | Pruebas del motor: `motor.test.js`, `equivalencia.test.js`, `cierre-jornada.js` y sus datos. |
-| `evidencias/` y `Testing/` | Diagrama, capturas de los workflows y de las apps. |
+> Los dos campos `____` los llena cada quien con el comando de la última columna en su computadora y los copia también en [`flujo/versiones.md`](flujo/versiones.md).
 
 ## Tres decisiones de diseño
 | Decisión | Opciones | Elegimos | Consecuencia |
 |---|---|---|---|
-| Dónde vive la lógica deportiva | Copiada en cada workflow, en las apps, o en un solo nodo | **Un solo nodo (WF-00 Motor común) que llaman los demás** | Un cambio de regla se hace una vez; la prueba `equivalencia.test.js` demuestra que los resultados no cambiaron al unificar. Los workflows dependen de que WF-00 esté importado y activo. |
-| Qué es la fuente de verdad | Cada tabla por separado, o solo los partidos | **`PARTIDOS` (con sus incidencias); el resto se recalcula** | No se suma sobre valores anteriores, así no se duplican estadísticas; cada registro lee y reescribe todo en lote. |
-| Cómo se evita enviar dos veces un correo | Enviar siempre, o marcar el estado en la hoja | **Estados en `NOTIFICACIONES`** (`PENDIENTE` → `EN_PROCESO` → `ENVIADO` / `REVISAR`) | No hay doble envío secuencial; no se garantiza «exactamente una vez» ante dos ejecuciones simultáneas. |
-
-## Interfaces propias (autorización)
-La guía dice «Sin páginas web: el proyecto no lleva HTML ni interfaz». Las apps son interfaces propias, así que su uso depende de que el docente lo autorice.
-- **Autorización del docente:** se comentó con el docente de forma verbal. **Confirmación escrita: pendiente.** Al recibirla, guardar la captura en `evidencias/autorizacion-docente.png` y anotar aquí la fecha del mensaje: ____.
-- **Justificación:** capturar goles y tarjetas por jugador en una hoja es difícil y propenso a errores, y los resultados no se apreciarían sin una pantalla; no se usa HTML ni páginas web.
-- **Si no se autoriza:** el proceso automático (WF-00 a WF-04) no cambia. La entrada pasaría al formulario de n8n o a Google Forms y las apps dejarían de formar parte de la entrega.
+| Cómo se arma el rol de cada jornada | Emparejar por la tabla (1.º contra 10.º), o un calendario fijo todos contra todos | **Calendario fijo por el método del círculo** (`generarCalendario`) | Nadie repite rival y los 45 partidos se juegan; el rol no depende de los resultados. |
+| Cómo se capturan goles y tarjetas | Un formulario por cada gol o tarjeta, o uno solo por partido | **Un formulario por partido con listas de dorsales** | Se puede comprobar en el momento que los goleadores sumen el marcador; una jornada son 5 envíos y no decenas. |
+| Cómo se evita enviar un correo dos veces | Enviar siempre, o anotar cada envío en una hoja | **Hoja `Avisos` con la clave jornada + equipo + correo** | El respaldo del domingo puede correr las veces que sea sin repetir; un correo que falló se reintenta solo. |
 
 ## Reglas de construcción (se revisan en la Misión 7)
-- Un lenguaje por necesidad: Python para las apps y JavaScript para el nodo de n8n (justificado en la ficha).
-- Versiones fijadas en `requirements.txt` y `pyproject.toml`, y que coincidan con la ficha.
-- La lógica repetida va en un solo nodo: el motor está solo en WF-00.
-- Sin HTML.
-- Los workflows exportados en `/flujo` son los que corren; cada cambio se vuelve a exportar y se sube con un commit.
-- Contraseñas y claves: solo en las credenciales de n8n o escritas al abrir la app; nunca en el repositorio.
-- Nada en el repositorio que no sepan explicar.
+- **Un lenguaje:** JavaScript (en Apps Script y en las pruebas con Node.js).
+- **Versiones fijadas** en `flujo/appsscript.json` y `flujo/versiones.md`, iguales a esta ficha.
+- **Sin lógica repetida:** todo cálculo está una sola vez en `Motor.gs`; la prueba «Sin lógica repetida» lo comprueba.
+- **Sin páginas web ni interfaz:** el disparador es un formulario de Google y el resultado llega por correo y hoja de cálculo.
+- **El repositorio tiene lo que corre:** `/flujo` se actualiza con `clasp pull` y un commit después de cada cambio.
+- **Sin secretos:** el correo del organizador vive en *Propiedades del script*; `.clasp.json` y `.clasprc.json` están en `.gitignore`.
+- **Nada que no sepamos explicar:** se quitaron las apps, los workflows de n8n y los ejecutables de la versión anterior.
