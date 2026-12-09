@@ -21,7 +21,7 @@
 ## Ahorro estimado
 Fórmula: **(tiempo por operación a mano × operaciones por semana) − tiempo del proceso automatizado.**
 
-> ⚠️ Son **estimaciones con supuestos**, no mediciones. Los supuestos van marcados (S1 a S5) y se comparan con el cronómetro en la Misión 7; si la medición difiere, se corrige aquí.
+>  Son **estimaciones con supuestos**, no mediciones. Los supuestos van marcados (S1 a S5) y se comparan con el cronómetro en la Misión 7; si la medición difiere, se corrige aquí.
 
 | Operación semanal (5 partidos) | Supuesto de tiempo a mano | Veces por semana | Min. por semana |
 |---|---|---|---|
