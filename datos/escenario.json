@@ -1,0 +1,1475 @@
+{
+  "config": {
+    "MODO_ENVIO": "PRUEBA",
+    "CORREO_PRUEBA": "",
+    "CORREO_ORGANIZADOR": "",
+    "CORREO_VERIFICADO": "NO",
+    "PRIMER_AVISO": "5"
+  },
+  "equipos": [
+    {
+      "id": "E001",
+      "nombre": "Tigres",
+      "correo": "equipo1@example.com"
+    },
+    {
+      "id": "E002",
+      "nombre": "Leones",
+      "correo": "equipo2@example.com"
+    },
+    {
+      "id": "E003",
+      "nombre": "Halcones",
+      "correo": "equipo3@example.com"
+    },
+    {
+      "id": "E004",
+      "nombre": "Águilas",
+      "correo": "equipo4@example.com"
+    },
+    {
+      "id": "E005",
+      "nombre": "Lobos",
+      "correo": "equipo5@example.com"
+    },
+    {
+      "id": "E006",
+      "nombre": "Pumas",
+      "correo": "equipo6@example.com"
+    },
+    {
+      "id": "E007",
+      "nombre": "Toros",
+      "correo": "equipo7@example.com"
+    },
+    {
+      "id": "E008",
+      "nombre": "Panteras",
+      "correo": "equipo8@example.com"
+    },
+    {
+      "id": "E009",
+      "nombre": "Jaguares",
+      "correo": "equipo9@example.com"
+    },
+    {
+      "id": "E010",
+      "nombre": "Cóndores",
+      "correo": "equipo10@example.com"
+    }
+  ],
+  "jugadores": [
+    {
+      "id": "J001",
+      "equipo": "E001",
+      "nombre": "Jugador 001"
+    },
+    {
+      "id": "J002",
+      "equipo": "E001",
+      "nombre": "Jugador 002"
+    },
+    {
+      "id": "J003",
+      "equipo": "E001",
+      "nombre": "Jugador 003"
+    },
+    {
+      "id": "J004",
+      "equipo": "E001",
+      "nombre": "Jugador 004"
+    },
+    {
+      "id": "J005",
+      "equipo": "E001",
+      "nombre": "Jugador 005"
+    },
+    {
+      "id": "J006",
+      "equipo": "E001",
+      "nombre": "Jugador 006"
+    },
+    {
+      "id": "J007",
+      "equipo": "E001",
+      "nombre": "Jugador 007"
+    },
+    {
+      "id": "J008",
+      "equipo": "E001",
+      "nombre": "Jugador 008"
+    },
+    {
+      "id": "J009",
+      "equipo": "E001",
+      "nombre": "Jugador 009"
+    },
+    {
+      "id": "J010",
+      "equipo": "E001",
+      "nombre": "Jugador 010"
+    },
+    {
+      "id": "J011",
+      "equipo": "E001",
+      "nombre": "Jugador 011"
+    },
+    {
+      "id": "J012",
+      "equipo": "E001",
+      "nombre": "Jugador 012"
+    },
+    {
+      "id": "J013",
+      "equipo": "E001",
+      "nombre": "Jugador 013"
+    },
+    {
+      "id": "J014",
+      "equipo": "E001",
+      "nombre": "Jugador 014"
+    },
+    {
+      "id": "J015",
+      "equipo": "E001",
+      "nombre": "Jugador 015"
+    },
+    {
+      "id": "J016",
+      "equipo": "E002",
+      "nombre": "Jugador 016"
+    },
+    {
+      "id": "J017",
+      "equipo": "E002",
+      "nombre": "Jugador 017"
+    },
+    {
+      "id": "J018",
+      "equipo": "E002",
+      "nombre": "Jugador 018"
+    },
+    {
+      "id": "J019",
+      "equipo": "E002",
+      "nombre": "Jugador 019"
+    },
+    {
+      "id": "J020",
+      "equipo": "E002",
+      "nombre": "Jugador 020"
+    },
+    {
+      "id": "J021",
+      "equipo": "E002",
+      "nombre": "Jugador 021"
+    },
+    {
+      "id": "J022",
+      "equipo": "E002",
+      "nombre": "Jugador 022"
+    },
+    {
+      "id": "J023",
+      "equipo": "E002",
+      "nombre": "Jugador 023"
+    },
+    {
+      "id": "J024",
+      "equipo": "E002",
+      "nombre": "Jugador 024"
+    },
+    {
+      "id": "J025",
+      "equipo": "E002",
+      "nombre": "Jugador 025"
+    },
+    {
+      "id": "J026",
+      "equipo": "E002",
+      "nombre": "Jugador 026"
+    },
+    {
+      "id": "J027",
+      "equipo": "E002",
+      "nombre": "Jugador 027"
+    },
+    {
+      "id": "J028",
+      "equipo": "E002",
+      "nombre": "Jugador 028"
+    },
+    {
+      "id": "J029",
+      "equipo": "E002",
+      "nombre": "Jugador 029"
+    },
+    {
+      "id": "J030",
+      "equipo": "E002",
+      "nombre": "Jugador 030"
+    },
+    {
+      "id": "J031",
+      "equipo": "E003",
+      "nombre": "Jugador 031"
+    },
+    {
+      "id": "J032",
+      "equipo": "E003",
+      "nombre": "Jugador 032"
+    },
+    {
+      "id": "J033",
+      "equipo": "E003",
+      "nombre": "Jugador 033"
+    },
+    {
+      "id": "J034",
+      "equipo": "E003",
+      "nombre": "Jugador 034"
+    },
+    {
+      "id": "J035",
+      "equipo": "E003",
+      "nombre": "Jugador 035"
+    },
+    {
+      "id": "J036",
+      "equipo": "E003",
+      "nombre": "Jugador 036"
+    },
+    {
+      "id": "J037",
+      "equipo": "E003",
+      "nombre": "Jugador 037"
+    },
+    {
+      "id": "J038",
+      "equipo": "E003",
+      "nombre": "Jugador 038"
+    },
+    {
+      "id": "J039",
+      "equipo": "E003",
+      "nombre": "Jugador 039"
+    },
+    {
+      "id": "J040",
+      "equipo": "E003",
+      "nombre": "Jugador 040"
+    },
+    {
+      "id": "J041",
+      "equipo": "E003",
+      "nombre": "Jugador 041"
+    },
+    {
+      "id": "J042",
+      "equipo": "E003",
+      "nombre": "Jugador 042"
+    },
+    {
+      "id": "J043",
+      "equipo": "E003",
+      "nombre": "Jugador 043"
+    },
+    {
+      "id": "J044",
+      "equipo": "E003",
+      "nombre": "Jugador 044"
+    },
+    {
+      "id": "J045",
+      "equipo": "E003",
+      "nombre": "Jugador 045"
+    },
+    {
+      "id": "J046",
+      "equipo": "E004",
+      "nombre": "Jugador 046"
+    },
+    {
+      "id": "J047",
+      "equipo": "E004",
+      "nombre": "Jugador 047"
+    },
+    {
+      "id": "J048",
+      "equipo": "E004",
+      "nombre": "Jugador 048"
+    },
+    {
+      "id": "J049",
+      "equipo": "E004",
+      "nombre": "Jugador 049"
+    },
+    {
+      "id": "J050",
+      "equipo": "E004",
+      "nombre": "Jugador 050"
+    },
+    {
+      "id": "J051",
+      "equipo": "E004",
+      "nombre": "Jugador 051"
+    },
+    {
+      "id": "J052",
+      "equipo": "E004",
+      "nombre": "Jugador 052"
+    },
+    {
+      "id": "J053",
+      "equipo": "E004",
+      "nombre": "Jugador 053"
+    },
+    {
+      "id": "J054",
+      "equipo": "E004",
+      "nombre": "Jugador 054"
+    },
+    {
+      "id": "J055",
+      "equipo": "E004",
+      "nombre": "Jugador 055"
+    },
+    {
+      "id": "J056",
+      "equipo": "E004",
+      "nombre": "Jugador 056"
+    },
+    {
+      "id": "J057",
+      "equipo": "E004",
+      "nombre": "Jugador 057"
+    },
+    {
+      "id": "J058",
+      "equipo": "E004",
+      "nombre": "Jugador 058"
+    },
+    {
+      "id": "J059",
+      "equipo": "E004",
+      "nombre": "Jugador 059"
+    },
+    {
+      "id": "J060",
+      "equipo": "E004",
+      "nombre": "Jugador 060"
+    },
+    {
+      "id": "J061",
+      "equipo": "E005",
+      "nombre": "Jugador 061"
+    },
+    {
+      "id": "J062",
+      "equipo": "E005",
+      "nombre": "Jugador 062"
+    },
+    {
+      "id": "J063",
+      "equipo": "E005",
+      "nombre": "Jugador 063"
+    },
+    {
+      "id": "J064",
+      "equipo": "E005",
+      "nombre": "Jugador 064"
+    },
+    {
+      "id": "J065",
+      "equipo": "E005",
+      "nombre": "Jugador 065"
+    },
+    {
+      "id": "J066",
+      "equipo": "E005",
+      "nombre": "Jugador 066"
+    },
+    {
+      "id": "J067",
+      "equipo": "E005",
+      "nombre": "Jugador 067"
+    },
+    {
+      "id": "J068",
+      "equipo": "E005",
+      "nombre": "Jugador 068"
+    },
+    {
+      "id": "J069",
+      "equipo": "E005",
+      "nombre": "Jugador 069"
+    },
+    {
+      "id": "J070",
+      "equipo": "E005",
+      "nombre": "Jugador 070"
+    },
+    {
+      "id": "J071",
+      "equipo": "E005",
+      "nombre": "Jugador 071"
+    },
+    {
+      "id": "J072",
+      "equipo": "E005",
+      "nombre": "Jugador 072"
+    },
+    {
+      "id": "J073",
+      "equipo": "E005",
+      "nombre": "Jugador 073"
+    },
+    {
+      "id": "J074",
+      "equipo": "E005",
+      "nombre": "Jugador 074"
+    },
+    {
+      "id": "J075",
+      "equipo": "E005",
+      "nombre": "Jugador 075"
+    },
+    {
+      "id": "J076",
+      "equipo": "E006",
+      "nombre": "Jugador 076"
+    },
+    {
+      "id": "J077",
+      "equipo": "E006",
+      "nombre": "Jugador 077"
+    },
+    {
+      "id": "J078",
+      "equipo": "E006",
+      "nombre": "Jugador 078"
+    },
+    {
+      "id": "J079",
+      "equipo": "E006",
+      "nombre": "Jugador 079"
+    },
+    {
+      "id": "J080",
+      "equipo": "E006",
+      "nombre": "Jugador 080"
+    },
+    {
+      "id": "J081",
+      "equipo": "E006",
+      "nombre": "Jugador 081"
+    },
+    {
+      "id": "J082",
+      "equipo": "E006",
+      "nombre": "Jugador 082"
+    },
+    {
+      "id": "J083",
+      "equipo": "E006",
+      "nombre": "Jugador 083"
+    },
+    {
+      "id": "J084",
+      "equipo": "E006",
+      "nombre": "Jugador 084"
+    },
+    {
+      "id": "J085",
+      "equipo": "E006",
+      "nombre": "Jugador 085"
+    },
+    {
+      "id": "J086",
+      "equipo": "E006",
+      "nombre": "Jugador 086"
+    },
+    {
+      "id": "J087",
+      "equipo": "E006",
+      "nombre": "Jugador 087"
+    },
+    {
+      "id": "J088",
+      "equipo": "E006",
+      "nombre": "Jugador 088"
+    },
+    {
+      "id": "J089",
+      "equipo": "E006",
+      "nombre": "Jugador 089"
+    },
+    {
+      "id": "J090",
+      "equipo": "E006",
+      "nombre": "Jugador 090"
+    },
+    {
+      "id": "J091",
+      "equipo": "E007",
+      "nombre": "Jugador 091"
+    },
+    {
+      "id": "J092",
+      "equipo": "E007",
+      "nombre": "Jugador 092"
+    },
+    {
+      "id": "J093",
+      "equipo": "E007",
+      "nombre": "Jugador 093"
+    },
+    {
+      "id": "J094",
+      "equipo": "E007",
+      "nombre": "Jugador 094"
+    },
+    {
+      "id": "J095",
+      "equipo": "E007",
+      "nombre": "Jugador 095"
+    },
+    {
+      "id": "J096",
+      "equipo": "E007",
+      "nombre": "Jugador 096"
+    },
+    {
+      "id": "J097",
+      "equipo": "E007",
+      "nombre": "Jugador 097"
+    },
+    {
+      "id": "J098",
+      "equipo": "E007",
+      "nombre": "Jugador 098"
+    },
+    {
+      "id": "J099",
+      "equipo": "E007",
+      "nombre": "Jugador 099"
+    },
+    {
+      "id": "J100",
+      "equipo": "E007",
+      "nombre": "Jugador 100"
+    },
+    {
+      "id": "J101",
+      "equipo": "E007",
+      "nombre": "Jugador 101"
+    },
+    {
+      "id": "J102",
+      "equipo": "E007",
+      "nombre": "Jugador 102"
+    },
+    {
+      "id": "J103",
+      "equipo": "E007",
+      "nombre": "Jugador 103"
+    },
+    {
+      "id": "J104",
+      "equipo": "E007",
+      "nombre": "Jugador 104"
+    },
+    {
+      "id": "J105",
+      "equipo": "E007",
+      "nombre": "Jugador 105"
+    },
+    {
+      "id": "J106",
+      "equipo": "E008",
+      "nombre": "Jugador 106"
+    },
+    {
+      "id": "J107",
+      "equipo": "E008",
+      "nombre": "Jugador 107"
+    },
+    {
+      "id": "J108",
+      "equipo": "E008",
+      "nombre": "Jugador 108"
+    },
+    {
+      "id": "J109",
+      "equipo": "E008",
+      "nombre": "Jugador 109"
+    },
+    {
+      "id": "J110",
+      "equipo": "E008",
+      "nombre": "Jugador 110"
+    },
+    {
+      "id": "J111",
+      "equipo": "E008",
+      "nombre": "Jugador 111"
+    },
+    {
+      "id": "J112",
+      "equipo": "E008",
+      "nombre": "Jugador 112"
+    },
+    {
+      "id": "J113",
+      "equipo": "E008",
+      "nombre": "Jugador 113"
+    },
+    {
+      "id": "J114",
+      "equipo": "E008",
+      "nombre": "Jugador 114"
+    },
+    {
+      "id": "J115",
+      "equipo": "E008",
+      "nombre": "Jugador 115"
+    },
+    {
+      "id": "J116",
+      "equipo": "E008",
+      "nombre": "Jugador 116"
+    },
+    {
+      "id": "J117",
+      "equipo": "E008",
+      "nombre": "Jugador 117"
+    },
+    {
+      "id": "J118",
+      "equipo": "E008",
+      "nombre": "Jugador 118"
+    },
+    {
+      "id": "J119",
+      "equipo": "E008",
+      "nombre": "Jugador 119"
+    },
+    {
+      "id": "J120",
+      "equipo": "E008",
+      "nombre": "Jugador 120"
+    },
+    {
+      "id": "J121",
+      "equipo": "E009",
+      "nombre": "Jugador 121"
+    },
+    {
+      "id": "J122",
+      "equipo": "E009",
+      "nombre": "Jugador 122"
+    },
+    {
+      "id": "J123",
+      "equipo": "E009",
+      "nombre": "Jugador 123"
+    },
+    {
+      "id": "J124",
+      "equipo": "E009",
+      "nombre": "Jugador 124"
+    },
+    {
+      "id": "J125",
+      "equipo": "E009",
+      "nombre": "Jugador 125"
+    },
+    {
+      "id": "J126",
+      "equipo": "E009",
+      "nombre": "Jugador 126"
+    },
+    {
+      "id": "J127",
+      "equipo": "E009",
+      "nombre": "Jugador 127"
+    },
+    {
+      "id": "J128",
+      "equipo": "E009",
+      "nombre": "Jugador 128"
+    },
+    {
+      "id": "J129",
+      "equipo": "E009",
+      "nombre": "Jugador 129"
+    },
+    {
+      "id": "J130",
+      "equipo": "E009",
+      "nombre": "Jugador 130"
+    },
+    {
+      "id": "J131",
+      "equipo": "E009",
+      "nombre": "Jugador 131"
+    },
+    {
+      "id": "J132",
+      "equipo": "E009",
+      "nombre": "Jugador 132"
+    },
+    {
+      "id": "J133",
+      "equipo": "E009",
+      "nombre": "Jugador 133"
+    },
+    {
+      "id": "J134",
+      "equipo": "E009",
+      "nombre": "Jugador 134"
+    },
+    {
+      "id": "J135",
+      "equipo": "E009",
+      "nombre": "Jugador 135"
+    },
+    {
+      "id": "J136",
+      "equipo": "E010",
+      "nombre": "Jugador 136"
+    },
+    {
+      "id": "J137",
+      "equipo": "E010",
+      "nombre": "Jugador 137"
+    },
+    {
+      "id": "J138",
+      "equipo": "E010",
+      "nombre": "Jugador 138"
+    },
+    {
+      "id": "J139",
+      "equipo": "E010",
+      "nombre": "Jugador 139"
+    },
+    {
+      "id": "J140",
+      "equipo": "E010",
+      "nombre": "Jugador 140"
+    },
+    {
+      "id": "J141",
+      "equipo": "E010",
+      "nombre": "Jugador 141"
+    },
+    {
+      "id": "J142",
+      "equipo": "E010",
+      "nombre": "Jugador 142"
+    },
+    {
+      "id": "J143",
+      "equipo": "E010",
+      "nombre": "Jugador 143"
+    },
+    {
+      "id": "J144",
+      "equipo": "E010",
+      "nombre": "Jugador 144"
+    },
+    {
+      "id": "J145",
+      "equipo": "E010",
+      "nombre": "Jugador 145"
+    },
+    {
+      "id": "J146",
+      "equipo": "E010",
+      "nombre": "Jugador 146"
+    },
+    {
+      "id": "J147",
+      "equipo": "E010",
+      "nombre": "Jugador 147"
+    },
+    {
+      "id": "J148",
+      "equipo": "E010",
+      "nombre": "Jugador 148"
+    },
+    {
+      "id": "J149",
+      "equipo": "E010",
+      "nombre": "Jugador 149"
+    },
+    {
+      "id": "J150",
+      "equipo": "E010",
+      "nombre": "Jugador 150"
+    }
+  ],
+  "arbitros": [],
+  "partidos": [
+    {
+      "id": "P001",
+      "jornada": 1,
+      "local": "E001",
+      "visitante": "E010",
+      "fecha": "2026-11-15",
+      "hora": "08:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P002",
+      "jornada": 1,
+      "local": "E009",
+      "visitante": "E002",
+      "fecha": "2026-11-15",
+      "hora": "10:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P003",
+      "jornada": 1,
+      "local": "E003",
+      "visitante": "E008",
+      "fecha": "2026-11-15",
+      "hora": "12:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P004",
+      "jornada": 1,
+      "local": "E007",
+      "visitante": "E004",
+      "fecha": "2026-11-15",
+      "hora": "14:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P005",
+      "jornada": 1,
+      "local": "E005",
+      "visitante": "E006",
+      "fecha": "2026-11-15",
+      "hora": "16:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P006",
+      "jornada": 2,
+      "local": "E009",
+      "visitante": "E001",
+      "fecha": "2026-11-22",
+      "hora": "08:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P007",
+      "jornada": 2,
+      "local": "E010",
+      "visitante": "E008",
+      "fecha": "2026-11-22",
+      "hora": "10:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P008",
+      "jornada": 2,
+      "local": "E007",
+      "visitante": "E002",
+      "fecha": "2026-11-22",
+      "hora": "12:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P009",
+      "jornada": 2,
+      "local": "E003",
+      "visitante": "E006",
+      "fecha": "2026-11-22",
+      "hora": "14:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P010",
+      "jornada": 2,
+      "local": "E005",
+      "visitante": "E004",
+      "fecha": "2026-11-22",
+      "hora": "16:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P011",
+      "jornada": 3,
+      "local": "E001",
+      "visitante": "E008",
+      "fecha": "2026-11-29",
+      "hora": "08:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P012",
+      "jornada": 3,
+      "local": "E007",
+      "visitante": "E009",
+      "fecha": "2026-11-29",
+      "hora": "10:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P013",
+      "jornada": 3,
+      "local": "E010",
+      "visitante": "E006",
+      "fecha": "2026-11-29",
+      "hora": "12:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P014",
+      "jornada": 3,
+      "local": "E005",
+      "visitante": "E002",
+      "fecha": "2026-11-29",
+      "hora": "14:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P015",
+      "jornada": 3,
+      "local": "E003",
+      "visitante": "E004",
+      "fecha": "2026-11-29",
+      "hora": "16:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P016",
+      "jornada": 4,
+      "local": "E007",
+      "visitante": "E001",
+      "fecha": "2026-12-06",
+      "hora": "08:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P017",
+      "jornada": 4,
+      "local": "E008",
+      "visitante": "E006",
+      "fecha": "2026-12-06",
+      "hora": "10:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P018",
+      "jornada": 4,
+      "local": "E005",
+      "visitante": "E009",
+      "fecha": "2026-12-06",
+      "hora": "12:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P019",
+      "jornada": 4,
+      "local": "E010",
+      "visitante": "E004",
+      "fecha": "2026-12-06",
+      "hora": "14:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P020",
+      "jornada": 4,
+      "local": "E003",
+      "visitante": "E002",
+      "fecha": "2026-12-06",
+      "hora": "16:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P021",
+      "jornada": 5,
+      "local": "E001",
+      "visitante": "E006",
+      "fecha": "2026-12-13",
+      "hora": "08:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P022",
+      "jornada": 5,
+      "local": "E005",
+      "visitante": "E007",
+      "fecha": "2026-12-13",
+      "hora": "10:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P023",
+      "jornada": 5,
+      "local": "E008",
+      "visitante": "E004",
+      "fecha": "2026-12-13",
+      "hora": "12:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P024",
+      "jornada": 5,
+      "local": "E003",
+      "visitante": "E009",
+      "fecha": "2026-12-13",
+      "hora": "14:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P025",
+      "jornada": 5,
+      "local": "E010",
+      "visitante": "E002",
+      "fecha": "2026-12-13",
+      "hora": "16:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P026",
+      "jornada": 6,
+      "local": "E005",
+      "visitante": "E001",
+      "fecha": "2026-12-20",
+      "hora": "08:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P027",
+      "jornada": 6,
+      "local": "E006",
+      "visitante": "E004",
+      "fecha": "2026-12-20",
+      "hora": "10:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P028",
+      "jornada": 6,
+      "local": "E003",
+      "visitante": "E007",
+      "fecha": "2026-12-20",
+      "hora": "12:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P029",
+      "jornada": 6,
+      "local": "E008",
+      "visitante": "E002",
+      "fecha": "2026-12-20",
+      "hora": "14:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P030",
+      "jornada": 6,
+      "local": "E010",
+      "visitante": "E009",
+      "fecha": "2026-12-20",
+      "hora": "16:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P031",
+      "jornada": 7,
+      "local": "E001",
+      "visitante": "E004",
+      "fecha": "2026-12-27",
+      "hora": "08:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P032",
+      "jornada": 7,
+      "local": "E003",
+      "visitante": "E005",
+      "fecha": "2026-12-27",
+      "hora": "10:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P033",
+      "jornada": 7,
+      "local": "E006",
+      "visitante": "E002",
+      "fecha": "2026-12-27",
+      "hora": "12:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P034",
+      "jornada": 7,
+      "local": "E010",
+      "visitante": "E007",
+      "fecha": "2026-12-27",
+      "hora": "14:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P035",
+      "jornada": 7,
+      "local": "E008",
+      "visitante": "E009",
+      "fecha": "2026-12-27",
+      "hora": "16:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P036",
+      "jornada": 8,
+      "local": "E003",
+      "visitante": "E001",
+      "fecha": "2027-01-03",
+      "hora": "08:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P037",
+      "jornada": 8,
+      "local": "E004",
+      "visitante": "E002",
+      "fecha": "2027-01-03",
+      "hora": "10:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P038",
+      "jornada": 8,
+      "local": "E010",
+      "visitante": "E005",
+      "fecha": "2027-01-03",
+      "hora": "12:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P039",
+      "jornada": 8,
+      "local": "E006",
+      "visitante": "E009",
+      "fecha": "2027-01-03",
+      "hora": "14:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P040",
+      "jornada": 8,
+      "local": "E008",
+      "visitante": "E007",
+      "fecha": "2027-01-03",
+      "hora": "16:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P041",
+      "jornada": 9,
+      "local": "E001",
+      "visitante": "E002",
+      "fecha": "2027-01-10",
+      "hora": "08:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P042",
+      "jornada": 9,
+      "local": "E010",
+      "visitante": "E003",
+      "fecha": "2027-01-10",
+      "hora": "10:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P043",
+      "jornada": 9,
+      "local": "E004",
+      "visitante": "E009",
+      "fecha": "2027-01-10",
+      "hora": "12:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P044",
+      "jornada": 9,
+      "local": "E008",
+      "visitante": "E005",
+      "fecha": "2027-01-10",
+      "hora": "14:00",
+      "cancha": "Cancha municipal"
+    },
+    {
+      "id": "P045",
+      "jornada": 9,
+      "local": "E006",
+      "visitante": "E007",
+      "fecha": "2027-01-10",
+      "hora": "16:00",
+      "cancha": "Cancha municipal"
+    }
+  ],
+  "actas": [
+    {
+      "respuesta": "HIST-P001",
+      "partido": "P001",
+      "gl": 1,
+      "gv": 0,
+      "gL": "J002",
+      "gV": "",
+      "yL": "J001",
+      "yV": ""
+    },
+    {
+      "respuesta": "HIST-P002",
+      "partido": "P002",
+      "gl": 1,
+      "gv": 1,
+      "gL": "J122",
+      "gV": "J017",
+      "yL": "",
+      "yV": ""
+    },
+    {
+      "respuesta": "HIST-P003",
+      "partido": "P003",
+      "gl": 0,
+      "gv": 2,
+      "gL": "",
+      "gV": "J107,J107",
+      "yL": "",
+      "yV": ""
+    },
+    {
+      "respuesta": "HIST-P004",
+      "partido": "P004",
+      "gl": 2,
+      "gv": 1,
+      "gL": "J092,J092",
+      "gV": "J047",
+      "yL": "",
+      "yV": ""
+    },
+    {
+      "respuesta": "HIST-P005",
+      "partido": "P005",
+      "gl": 0,
+      "gv": 0,
+      "gL": "",
+      "gV": "",
+      "yL": "",
+      "yV": ""
+    },
+    {
+      "respuesta": "HIST-P006",
+      "partido": "P006",
+      "gl": 0,
+      "gv": 1,
+      "gL": "",
+      "gV": "J002",
+      "yL": "",
+      "yV": "J001"
+    },
+    {
+      "respuesta": "HIST-P007",
+      "partido": "P007",
+      "gl": 0,
+      "gv": 2,
+      "gL": "",
+      "gV": "J107,J107",
+      "yL": "",
+      "yV": ""
+    },
+    {
+      "respuesta": "HIST-P008",
+      "partido": "P008",
+      "gl": 2,
+      "gv": 1,
+      "gL": "J092,J092",
+      "gV": "J017",
+      "yL": "",
+      "yV": ""
+    },
+    {
+      "respuesta": "HIST-P009",
+      "partido": "P009",
+      "gl": 0,
+      "gv": 0,
+      "gL": "",
+      "gV": "",
+      "yL": "",
+      "yV": ""
+    },
+    {
+      "respuesta": "HIST-P010",
+      "partido": "P010",
+      "gl": 1,
+      "gv": 1,
+      "gL": "J062",
+      "gV": "J047",
+      "yL": "",
+      "yV": ""
+    },
+    {
+      "respuesta": "HIST-P011",
+      "partido": "P011",
+      "gl": 1,
+      "gv": 0,
+      "gL": "J002",
+      "gV": "",
+      "yL": "J001",
+      "yV": ""
+    },
+    {
+      "respuesta": "HIST-P012",
+      "partido": "P012",
+      "gl": 2,
+      "gv": 1,
+      "gL": "J092,J092",
+      "gV": "J122",
+      "yL": "",
+      "yV": ""
+    },
+    {
+      "respuesta": "HIST-P013",
+      "partido": "P013",
+      "gl": 0,
+      "gv": 0,
+      "gL": "",
+      "gV": "",
+      "yL": "",
+      "yV": ""
+    },
+    {
+      "respuesta": "HIST-P014",
+      "partido": "P014",
+      "gl": 1,
+      "gv": 1,
+      "gL": "J062",
+      "gV": "J017",
+      "yL": "",
+      "yV": ""
+    },
+    {
+      "respuesta": "HIST-P015",
+      "partido": "P015",
+      "gl": 0,
+      "gv": 2,
+      "gL": "",
+      "gV": "J047,J047",
+      "yL": "",
+      "yV": ""
+    },
+    {
+      "respuesta": "HIST-P016",
+      "partido": "P016",
+      "gl": 0,
+      "gv": 1,
+      "gL": "",
+      "gV": "J002",
+      "yL": "",
+      "yV": "J001"
+    },
+    {
+      "respuesta": "HIST-P017",
+      "partido": "P017",
+      "gl": 0,
+      "gv": 0,
+      "gL": "",
+      "gV": "",
+      "yL": "",
+      "yV": ""
+    },
+    {
+      "respuesta": "HIST-P018",
+      "partido": "P018",
+      "gl": 1,
+      "gv": 1,
+      "gL": "J062",
+      "gV": "J122",
+      "yL": "",
+      "yV": ""
+    },
+    {
+      "respuesta": "HIST-P019",
+      "partido": "P019",
+      "gl": 0,
+      "gv": 2,
+      "gL": "",
+      "gV": "J047,J047",
+      "yL": "",
+      "yV": ""
+    },
+    {
+      "respuesta": "HIST-P020",
+      "partido": "P020",
+      "gl": 2,
+      "gv": 1,
+      "gL": "J032,J032",
+      "gV": "J017",
+      "yL": "",
+      "yV": ""
+    }
+  ],
+  "demo": [
+    {
+      "respuesta": "DEMO-P021",
+      "partido": "P021",
+      "gl": 1,
+      "gv": 0,
+      "gL": "J002",
+      "gV": "",
+      "yL": "J001",
+      "yV": ""
+    },
+    {
+      "respuesta": "DEMO-P022",
+      "partido": "P022",
+      "gl": 1,
+      "gv": 1,
+      "gL": "J062",
+      "gV": "J092",
+      "yL": "",
+      "yV": ""
+    },
+    {
+      "respuesta": "DEMO-P023",
+      "partido": "P023",
+      "gl": 0,
+      "gv": 2,
+      "gL": "",
+      "gV": "J047,J047",
+      "yL": "",
+      "yV": ""
+    },
+    {
+      "respuesta": "DEMO-P024",
+      "partido": "P024",
+      "gl": 2,
+      "gv": 1,
+      "gL": "J032,J032",
+      "gV": "J122",
+      "yL": "",
+      "yV": ""
+    },
+    {
+      "respuesta": "DEMO-P025",
+      "partido": "P025",
+      "gl": 0,
+      "gv": 0,
+      "gL": "",
+      "gV": "",
+      "yL": "",
+      "yV": ""
+    }
+  ]
+}
