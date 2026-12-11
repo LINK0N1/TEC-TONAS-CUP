@@ -1,5 +1,0 @@
-# clasp: guardan credenciales y el id del proyecto (guía, Misión 5)
-.clasp.json
-.clasprc.json
-# Node (solo para las pruebas locales)
-node_modules/
