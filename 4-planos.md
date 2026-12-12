@@ -1,4 +1,6 @@
-# Misión 4 · Los planos
+# Misión 4 · Modelo de análisis
+
+El modelo conecta los actores, las entidades conceptuales y las funciones implementadas; la tabla final permite verificar los diez requisitos.
 
 ## Casos de uso
 Diagrama Mermaid con frontera del sistema y actores externos. Las flechas representan participación o dependencia, no acciones humanas intermedias.
@@ -8,6 +10,7 @@ flowchart LR
  A[Árbitro autorizado] --> F[Google Forms]
  T[Reloj de Google] --> U8
  O[Organizador] --> U9
+ D[Delegados] --> U9
  subgraph S[LIGA 360 - Apps Script]
  U1([UC01 Recibir y validar acta])
  U2([UC02 Calcular posiciones])
@@ -164,4 +167,4 @@ Los pasos P1–P9 son los del flujo numerado en M6.
 | RNF02 | UC08 | Orquestador, Repositorio, Notificacion | Main.js `conBloqueo`, `ejecutarCiclo`; Notificaciones.js `procesarAvisos` | P2, P4, P8–P9 |
 | RNF03 | UC01, UC08 | Orquestador, Repositorio | Main.js `ejecutarCiclo`; Instalacion.js `validarConfiguracion`, `activarSistema` | P1–P3 |
 
-UC09 es consulta externa de los resultados ya calculados, no una interfaz propia ni un requisito adicional independiente.
+UC09 se vincula a RF02, RF03 y RF04 mediante la lectura de las proyecciones POSICIONES, GOLEO y SANCIONES. UC09 es consulta externa de los resultados ya calculados, no una interfaz propia ni un requisito adicional independiente.

@@ -1,6 +1,6 @@
 # Misión 5 · Las herramientas
 
-Selección tecnológica del rediseño del caso 30. Se comparan tres alternativas del catálogo de la guía (pp. 13–16). Calificación 1–5; total = suma de peso × calificación. Los pesos de los seis criterios iniciales son los oficiales; el séptimo es propio.
+Selección tecnológica del caso 30. Se comparan tres alternativas del catálogo de la guía (pp. 13–16). Calificación 1–5; total = suma de peso × calificación. Los pesos de los seis criterios iniciales son los oficiales; el séptimo es propio.
 
 | Criterio | Peso | Apps Script | Python + GitHub Actions | n8n Cloud |
 |---|---:|---:|---:|---:|
@@ -13,7 +13,7 @@ Selección tecnológica del rediseño del caso 30. Se comparan tres alternativas
 | Mantener y probar reglas deportivas (propio) | 2 | 5 | 5 | 3 |
 | Total ponderado | | 73 | 67 | 68 |
 
-Justificación: todas pueden implementar cinco amarillas y ejecutar en nube. Apps Script tiene evento nativo de Forms, acceso integrado a Sheets y MailApp; Actions necesitaría un disparador adicional o consulta periódica. n8n ya fue usado por el equipo, pero la prueba de Cloud caduca y la duplicación de lógica observada exige centralización. JavaScript puro facilita probar el motor deportivo. Las notas de aprendizaje son supuestos a confirmar por ambos integrantes; verificar disponibilidad y cuota reales en su cuenta. La guía lista Apps Script para el caso 30.
+Justificación: todas pueden implementar cinco amarillas y ejecutar en nube. Apps Script tiene evento nativo de Forms, acceso integrado a Sheets y MailApp; Actions necesitaría un disparador adicional o consulta periódica. n8n Cloud tiene disponibilidad limitada en su modalidad de prueba y requiere una organización explícita de las reglas de negocio. JavaScript puro facilita probar el motor deportivo. Las notas de aprendizaje representan la valoración comparativa del equipo. La guía lista Apps Script para el caso 30.
 
 ## Ficha del stack
 
@@ -29,7 +29,7 @@ Justificación: todas pueden implementar cinco amarillas y ejecutar en nube. App
 | PropertiesService | Servicio o API | API integrada | DB_ID, FORM_ID, propietario | Identificadores en código |
 | Session | Servicio o API | API integrada | Identificar instalador | Permitir múltiples propietarios sin control |
 | Node.js / node:test, node:assert, fs, vm, path | Servicio o API (API del entorno; técnicamente runtime y módulos estándar) | Node v24.16.0 reportado en terminal del equipo; v22.16.0 en la ejecución independiente | Ejecutar pruebas y clasp, no producción | Framework de pruebas extra |
-| clasp | Librería (paquete npm; técnicamente herramienta CLI, no librería de negocio) | @google/clasp 3.4.0 fijado en package.json; cotejar con la instalación mediante `npx.cmd clasp --version` | Sincronización oficial | Copiar/pegar manualmente |
+| clasp | Librería (paquete npm; técnicamente herramienta CLI, no librería de negocio) | @google/clasp 3.4.0 fijado en package.json; confirmado en PowerShell mediante `npx.cmd clasp --version` ([captura](evidencias/version-clasp.png)) | Sincronización oficial | Copiar/pegar manualmente |
 | npm | Servicio o API (herramienta CLI del entorno, no runtime productivo) | 11.13.0 reportada en terminal del equipo | Instalar clasp y resolver lockfile | Instalación manual sin registro |
 | Git / GitHub | Servicio o API (Git es herramienta de control de versiones, GitHub es servicio) | Git 2.55.0.windows.5 reportado en terminal; GitHub servicio administrado | Commits, issues, hitos y sprints | Entregar archivos sueltos |
 | JSON | Formato de datos | RFC 8259; manifiesto y fixtures | Configuración y datos de prueba | Configuración dispersa |
@@ -37,7 +37,7 @@ Justificación: todas pueden implementar cinco amarillas y ejecutar en nube. App
 | Markdown | Formato de datos | GitHub Flavored Markdown | Documentación | Documento largo fuera del repositorio |
 | Mermaid | Formato de datos (lenguaje de diagramación) | Renderizador administrado de GitHub; no versión fijable por el equipo | Diagramas de análisis | Imágenes sin fuente editable |
 
-**Nota de clasificación:** la guía limita las etiquetas; las CLI y runtimes no encajan exactamente. Se explica la naturaleza técnica, no se afirma que Node sea un framework ni que clasp sea sin código. Confirmar esta clasificación con el profesor. Los servicios SaaS no ofrecen versión exacta instalable: registrar evidencia de la configuración, fecha y manifiesto, no inventar números. `package.json` fija clasp; conservar `package-lock.json`, generado en el equipo según la evidencia visual compartida. Cotejar su contenido y la versión efectiva de clasp antes de cerrar la ficha.
+**Nota de clasificación:** la guía limita las etiquetas; las CLI y runtimes no encajan exactamente. Se explica la naturaleza técnica, no se afirma que Node sea un framework ni que clasp sea sin código. Los servicios SaaS no ofrecen versión exacta instalable: registrar evidencia de la configuración, fecha y manifiesto, no inventar números. `package.json` fija clasp; conservar `package-lock.json`, generado en el equipo según la evidencia visual compartida. La versión declarada y la versión instalada son 3.4.0; el lockfile publicado fue cotejado en la auditoría previa.
 
 ## Tres decisiones de diseño
 | Decisión | Opciones | Elegimos | Consecuencia |
@@ -47,6 +47,6 @@ Justificación: todas pueden implementar cinco amarillas y ejecutar en nube. App
 | Cálculo | Acumulación incremental, reconstrucción desde actas | Reconstrucción con motor único | Reprocesamiento determinista; adecuado a una liga pequeña, coste crece con historial |
 
 ## Construcción y sincronización
-Un solo lenguaje para el proyecto; archivos por responsabilidad; funciones compartidas; sin HTML, APK ni EXE. No se publican credenciales ni correos reales. Usar `clasp push` para instalar la revisión, `clasp pull` para verificar exportación y `git diff` para comprobar cambios. Los activadores ejecutan el proyecto guardado; no se necesita despliegue como aplicación web. Documentar evidencia, commit y versiones en M7.
+Un solo lenguaje para el proyecto; archivos por responsabilidad; funciones compartidas; sin HTML, APK ni EXE. No se publican credenciales ni correos reales. Usar `clasp push` para instalar la revisión, `clasp pull` para verificar exportación y `git diff` para comprobar cambios. Los activadores ejecutan el proyecto guardado; no se necesita despliegue como aplicación web. La evidencia de versión y ejecución se encuentra en M7.
 
 Referencias técnicas: https://github.com/google/clasp ; https://developers.google.com/apps-script/guides/triggers/installable ; https://developers.google.com/apps-script/reference/forms/form ; https://developers.google.com/apps-script/reference/mail/mail-app ; https://developers.google.com/apps-script/guides/services/quotas .
