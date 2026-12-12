@@ -1,6 +1,6 @@
 # Misión 5 · Las herramientas
 
-Selección propuesta para la corrección del caso 30; no se presenta como una selección efectuada antes de la primera entrega. Se comparan tres alternativas del catálogo de la guía (pp. 13–16). Calificación 1–5; total = suma de peso × calificación. Los pesos de los seis criterios iniciales son los oficiales; el séptimo es propio.
+Selección tecnológica del rediseño del caso 30. Se comparan tres alternativas del catálogo de la guía (pp. 13–16). Calificación 1–5; total = suma de peso × calificación. Los pesos de los seis criterios iniciales son los oficiales; el séptimo es propio.
 
 | Criterio | Peso | Apps Script | Python + GitHub Actions | n8n Cloud |
 |---|---:|---:|---:|---:|
@@ -28,16 +28,16 @@ Justificación: todas pueden implementar cinco amarillas y ejecutar en nube. App
 | LockService | Servicio o API | API integrada | Exclusión mutua | Escrituras sin bloqueo: riesgo |
 | PropertiesService | Servicio o API | API integrada | DB_ID, FORM_ID, propietario | Identificadores en código |
 | Session | Servicio o API | API integrada | Identificar instalador | Permitir múltiples propietarios sin control |
-| Node.js / node:test, node:assert, fs, vm, path | Servicio o API (API del entorno; técnicamente runtime y módulos estándar) | Node v22.16.0 verificado en prueba local del paquete; versión del equipo pendiente | Ejecutar pruebas y clasp, no producción | Framework de pruebas extra |
-| clasp | Librería (paquete npm; técnicamente herramienta CLI, no librería de negocio) | @google/clasp 3.4.0 fijado en package.json; instalación del equipo pendiente | Sincronización oficial | Copiar/pegar manualmente |
-| npm | Servicio o API (herramienta CLI del entorno, no runtime productivo) | Versión del equipo pendiente | Instalar clasp y resolver lockfile | Instalación manual sin registro |
-| Git / GitHub | Servicio o API (Git es herramienta de control de versiones, GitHub es servicio) | Git: consultar `git --version`; GitHub servicio administrado | Commits, issues, hitos y sprints | Entregar archivos sueltos |
+| Node.js / node:test, node:assert, fs, vm, path | Servicio o API (API del entorno; técnicamente runtime y módulos estándar) | Node v24.16.0 reportado en terminal del equipo; v22.16.0 en la ejecución independiente | Ejecutar pruebas y clasp, no producción | Framework de pruebas extra |
+| clasp | Librería (paquete npm; técnicamente herramienta CLI, no librería de negocio) | @google/clasp 3.4.0 fijado en package.json; cotejar con la instalación mediante `npx.cmd clasp --version` | Sincronización oficial | Copiar/pegar manualmente |
+| npm | Servicio o API (herramienta CLI del entorno, no runtime productivo) | 11.13.0 reportada en terminal del equipo | Instalar clasp y resolver lockfile | Instalación manual sin registro |
+| Git / GitHub | Servicio o API (Git es herramienta de control de versiones, GitHub es servicio) | Git 2.55.0.windows.5 reportado en terminal; GitHub servicio administrado | Commits, issues, hitos y sprints | Entregar archivos sueltos |
 | JSON | Formato de datos | RFC 8259; manifiesto y fixtures | Configuración y datos de prueba | Configuración dispersa |
 | XLSX | Formato de datos | Office Open XML | Base de datos inicial ficticia | Captura manual de todo el padrón |
 | Markdown | Formato de datos | GitHub Flavored Markdown | Documentación | Documento largo fuera del repositorio |
 | Mermaid | Formato de datos (lenguaje de diagramación) | Renderizador administrado de GitHub; no versión fijable por el equipo | Diagramas de análisis | Imágenes sin fuente editable |
 
-**Nota de clasificación:** la guía limita las etiquetas; las CLI y runtimes no encajan exactamente. Se explica la naturaleza técnica, no se afirma que Node sea un framework ni que clasp sea sin código. Confirmar esta clasificación con el profesor. Los servicios SaaS no ofrecen versión exacta instalable: registrar evidencia de la configuración, fecha y manifiesto, no inventar números. `package.json` fija clasp; generar y conservar `package-lock.json` después de `npm install` en el equipo (registro npm no accesible en el entorno que preparó el paquete). Consultar versiones reales y sustituir los pendientes antes de entregar.
+**Nota de clasificación:** la guía limita las etiquetas; las CLI y runtimes no encajan exactamente. Se explica la naturaleza técnica, no se afirma que Node sea un framework ni que clasp sea sin código. Confirmar esta clasificación con el profesor. Los servicios SaaS no ofrecen versión exacta instalable: registrar evidencia de la configuración, fecha y manifiesto, no inventar números. `package.json` fija clasp; conservar `package-lock.json`, generado en el equipo según la evidencia visual compartida. Cotejar su contenido y la versión efectiva de clasp antes de cerrar la ficha.
 
 ## Tres decisiones de diseño
 | Decisión | Opciones | Elegimos | Consecuencia |

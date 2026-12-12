@@ -40,6 +40,6 @@ flowchart TD
 - Los avisos se generan por jornada cerrada y destinatario; se conserva el contenido de cada aviso. Se revisan todas las notificaciones pendientes, también de jornadas anteriores. Ante falta de cuota quedan pendientes. Si la llamada de envío falla de forma ambigua, o una ejecución queda EN_PROCESO, se marca INCIERTO y no se reenvía automáticamente; requiere conciliación de excepción. MailApp no certifica recepción ni rebotes posteriores. Revisar bandeja de entrada y spam durante la demo.
 
 ## Exportación y evidencia
-Código completo en `/flujo`, manifiesto V8, versión de herramientas fijada en `package.json` (lockfile se genera con npm en el equipo). Los datos iniciales están en `/datos/Liga360_DB.xlsx` y `/datos/escenario.json`. No se publica el libro operativo con correos reales.
+Código completo en `/flujo`, manifiesto V8, versión de herramientas fijada en `package.json` (lockfile generado mediante npm en el equipo; cotejarlo con la versión publicada). Los datos iniciales están en `/datos/Liga360_DB.xlsx` y `/datos/escenario.json`. No se publica el libro operativo con correos reales.
 
-Ejecución real de Forms, activadores, correo y computadora apagada: **pendiente de realizar en la cuenta del equipo**. Video de dos minutos: pendiente. La prueba local no equivale a la demostración en vivo. Guardar capturas y el identificador del commit de la versión utilizada.
+El integrante reporta instalación y activación correctas, así como funcionamiento de la suspensión. El cierre de validación exige comprobar la recepción de los once mensajes, el disparo autónomo sin computadora local y registrar el video de dos minutos. Conservar capturas y el identificador del commit utilizado.

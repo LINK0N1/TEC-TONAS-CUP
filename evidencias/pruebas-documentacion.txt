@@ -1,191 +1,192 @@
-Pruebas LOCALES — no equivalen a una ejecución en Google
-Node: v22.16.0
+Ejecución independiente sobre LIGA360_Entrega_Completa.zip
+Node v22.16.0
 Comando: node --test pruebas/motor.test.js
+
 TAP version 13
 # Subtest: calendario: 45 cruces únicos, 5 por ronda, sin colisiones de equipo ni cancha
 ok 1 - calendario: 45 cruces únicos, 5 por ronda, sin colisiones de equipo ni cancha
   ---
-  duration_ms: 2.122351
+  duration_ms: 2.123726
   type: 'test'
   ...
 # Subtest: base inicial y todas las actas históricas son válidas
 ok 2 - base inicial y todas las actas históricas son válidas
   ---
-  duration_ms: 16.328249
+  duration_ms: 16.122651
   type: 'test'
   ...
 # Subtest: 20 actas históricas; jornada 5 abierta; J001 cuatro amarillas
 ok 3 - 20 actas históricas; jornada 5 abierta; J001 cuatro amarillas
   ---
-  duration_ms: 0.783593
+  duration_ms: 1.580658
   type: 'test'
   ...
 # Subtest: clasificación inicial Tigres 4 victorias y 12 puntos
 ok 4 - clasificación inicial Tigres 4 victorias y 12 puntos
   ---
-  duration_ms: 0.346326
+  duration_ms: 0.577939
   type: 'test'
   ...
 # Subtest: goleo inicial J002 cuatro goles
 ok 5 - goleo inicial J002 cuatro goles
   ---
-  duration_ms: 0.404715
+  duration_ms: 0.771411
   type: 'test'
   ...
 # Subtest: rechaza negativo
 ok 6 - rechaza negativo
   ---
-  duration_ms: 0.75551
+  duration_ms: 0.824441
   type: 'test'
   ...
 # Subtest: rechaza decimal
 ok 7 - rechaza decimal
   ---
-  duration_ms: 0.381582
+  duration_ms: 0.633133
   type: 'test'
   ...
 # Subtest: rechaza vacío
 ok 8 - rechaza vacío
   ---
-  duration_ms: 0.437006
+  duration_ms: 0.628415
   type: 'test'
   ...
 # Subtest: rechaza partido desconocido
 ok 9 - rechaza partido desconocido
   ---
-  duration_ms: 0.612984
+  duration_ms: 0.835537
   type: 'test'
   ...
 # Subtest: rechaza goles incoherentes
 ok 10 - rechaza goles incoherentes
   ---
-  duration_ms: 0.766
+  duration_ms: 0.889499
   type: 'test'
   ...
 # Subtest: rechaza jugador inexistente
 ok 11 - rechaza jugador inexistente
   ---
-  duration_ms: 0.882377
+  duration_ms: 1.270852
   type: 'test'
   ...
 # Subtest: rechaza amarilla duplicada
 ok 12 - rechaza amarilla duplicada
   ---
-  duration_ms: 0.791336
+  duration_ms: 0.84419
   type: 'test'
   ...
 # Subtest: rechaza lista mal formada
 ok 13 - rechaza lista mal formada
   ---
-  duration_ms: 0.431495
+  duration_ms: 0.292971
   type: 'test'
   ...
 # Subtest: rechaza partido futuro
 ok 14 - rechaza partido futuro
   ---
-  duration_ms: 0.318976
+  duration_ms: 0.273692
   type: 'test'
   ...
 # Subtest: rechaza acta duplicada
 ok 15 - rechaza acta duplicada
   ---
-  duration_ms: 0.673356
+  duration_ms: 0.6577
   type: 'test'
   ...
 # Subtest: rechaza jugador del rival
 ok 16 - rechaza jugador del rival
   ---
-  duration_ms: 0.641026
+  duration_ms: 0.507463
   type: 'test'
   ...
 # Subtest: 4/5 partidos no cierra jornada
 ok 17 - 4/5 partidos no cierra jornada
   ---
-  duration_ms: 1.710231
+  duration_ms: 1.287828
   type: 'test'
   ...
 # Subtest: cinco actas cierran J5, 5 partidos de J6, sanción exacta
 ok 18 - cinco actas cierran J5, 5 partidos de J6, sanción exacta
   ---
-  duration_ms: 1.77417
+  duration_ms: 3.685276
   type: 'test'
   ...
 # Subtest: suspendido no puede registrar incidencia; partido sin ella cumple sanción
 ok 19 - suspendido no puede registrar incidencia; partido sin ella cumple sanción
   ---
-  duration_ms: 2.542134
+  duration_ms: 2.686422
   type: 'test'
   ...
 # Subtest: recalcular dos veces produce exactamente la misma salida
 ok 20 - recalcular dos veces produce exactamente la misma salida
   ---
-  duration_ms: 1.69897
+  duration_ms: 1.294819
   type: 'test'
   ...
 # Subtest: invariantes globales goles/puntos/partidos
 ok 21 - invariantes globales goles/puntos/partidos
   ---
-  duration_ms: 2.719626
+  duration_ms: 1.386817
   type: 'test'
   ...
 # Subtest: rechaza configuración con destinatarios ficticios en modo real
 ok 22 - rechaza configuración con destinatarios ficticios en modo real
   ---
-  duration_ms: 0.954161
+  duration_ms: 0.619161
   type: 'test'
   ...
 # Subtest: cola de salida: 11 avisos, ninguna duplicación, modo prueba
 ok 23 - cola de salida: 11 avisos, ninguna duplicación, modo prueba
   ---
-  duration_ms: 2.950315
+  duration_ms: 2.095473
   type: 'test'
   ...
 # Subtest: envío simulado: cuota, error incierto, reejecución sin duplicación
 ok 24 - envío simulado: cuota, error incierto, reejecución sin duplicación
   ---
-  duration_ms: 2.714576
+  duration_ms: 3.374278
   type: 'test'
   ...
 # Subtest: compara J5 contra referencia calculada independientemente
 ok 25 - compara J5 contra referencia calculada independientemente
   ---
-  duration_ms: 3.56404
+  duration_ms: 3.011582
   type: 'test'
   ...
 # Subtest: dos ciclos de cinco amarillas con cumplimiento intermedio
 ok 26 - dos ciclos de cinco amarillas con cumplimiento intermedio
   ---
-  duration_ms: 1.13062
+  duration_ms: 1.202649
   type: 'test'
   ...
 # Subtest: simulación integral: autorización, rechazo, persistencia y recuperación tras interrupción
 ok 27 - simulación integral: autorización, rechazo, persistencia y recuperación tras interrupción
   ---
-  duration_ms: 7.973599
+  duration_ms: 6.111256
   type: 'test'
   ...
 # Subtest: última jornada: no inventa rol ni partidos posteriores
 ok 28 - última jornada: no inventa rol ni partidos posteriores
   ---
-  duration_ms: 8.961162
+  duration_ms: 6.791991
   type: 'test'
   ...
 # Subtest: configuración inválida no puede redirigir mensajes a modo real
 ok 29 - configuración inválida no puede redirigir mensajes a modo real
   ---
-  duration_ms: 0.217415
+  duration_ms: 0.189415
   type: 'test'
   ...
 # Subtest: calendario con choque de horario es rechazado
 ok 30 - calendario con choque de horario es rechazado
   ---
-  duration_ms: 0.571386
+  duration_ms: 0.342535
   type: 'test'
   ...
 # Subtest: destinatario incorrecto queda ERROR_CONFIG y se recupera al corregir configuración
 ok 31 - destinatario incorrecto queda ERROR_CONFIG y se recupera al corregir configuración
   ---
-  duration_ms: 1.820187
+  duration_ms: 1.434578
   type: 'test'
   ...
 1..31
@@ -196,4 +197,4 @@ ok 31 - destinatario incorrecto queda ERROR_CONFIG y se recupera al corregir con
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 162.938537
+# duration_ms 155.640039
